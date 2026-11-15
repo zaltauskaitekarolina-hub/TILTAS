@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4e63">
+<title>TILTAS – bendravimo svetainė</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+  :root {
+    --t: #1d5a73; --t2: #2f7f9c; --t-soft: #e6f1f5; --t-ink: #144456;
+    --p: #55458a; --p2: #7360b0; --p-soft: #efecf8; --p-ink: #3d3166;
+    --c: #e0694f; --c-soft: #fdece7;
+    --g: #2f8a5b; --g-soft: #e5f4ec;
+    --a: #c98a12; --a-soft: #fdf3dc;
+    --ink: #1c2731; --muted: #6a7682; --line: #e7e9ec;
+    --bg: #f5f3ee; --card: #ffffff;
+    --shadow: 0 1px 2px rgba(20,35,50,.05), 0 6px 18px rgba(20,35,50,.07);
+    --font: "Nunito", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 600 15px/1.45 var(--font); }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* ---------- Pristatymo išdėstymas ---------- */
+  .stage { display: flex; gap: 56px; justify-content: center; align-items: flex-start; padding: 32px 24px; min-height: 100vh;
+           background: radial-gradient(1200px 600px at 20% -10%, #e3eef2 0, transparent 60%), var(--bg); }
+  .side { width: 390px; position: sticky; top: 32px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo .mark { width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(135deg, var(--t), var(--t2)); color: #fff; display: grid; place-items: center; box-shadow: var(--shadow); }
+  .logo .mark svg { width: 32px; height: 32px; stroke-width: 2.2; }
+  .logo h1 { font-size: 32px; font-weight: 800; margin: 0; letter-spacing: 1.5px; color: var(--t-ink); }
+  .side .lead { color: var(--muted); margin: 10px 0 14px; font-size: 15.5px; }
+  .proto { display: inline-flex; gap: 6px; align-items: center; background: var(--a-soft); color: #8a5c00; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; }
+  .roles { display: flex; background: #e8e6e0; border-radius: 14px; padding: 4px; margin: 20px 0 16px; }
+  .roles button { flex: 1; border: 0; background: transparent; padding: 11px; border-radius: 11px; font-weight: 800; color: var(--muted); display: flex; gap: 8px; justify-content: center; align-items: center; transition: .2s; }
+  .roles button.on.t { background: #fff; color: var(--t); box-shadow: var(--shadow); }
+  .roles button.on.p { background: #fff; color: var(--p); box-shadow: var(--shadow); }
+  .panel { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .panel .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 800; }
+  .panel h2 { font-size: 19px; margin: 4px 0 8px; font-weight: 800; }
+  .panel p { margin: 6px 0; color: #3a4651; font-weight: 600; }
+  .stat { display: flex; gap: 12px; align-items: baseline; margin-top: 10px; }
+  .stat b { font-size: 24px; color: var(--t); min-width: 70px; font-weight: 800; }
+  .ped-on .stat b { color: var(--p); }
+  .src { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  .rule3 { margin: 14px 2px; font-size: 13.5px; color: var(--muted); }
+  .qrbox { margin-top: 14px; display: grid; grid-template-columns: 108px 1fr; gap: 14px; align-items: center; }
+  .qrbox .code { width: 108px; height: 108px; background: #fff; border-radius: 12px; padding: 6px; border: 1px solid var(--line); }
+  .qrbox .code svg, .poster .code svg { width: 100%; height: 100%; display: block; }
+  .qrbox input { width: 100%; border: 1px solid #d5d9dd; border-radius: 9px; padding: 6px 9px; font-size: 12.5px; margin-top: 6px; background: #fbfbfa; }
+  .qrbox .hint { font-size: 12px; margin-top: 4px; color: var(--muted); }
+  .qrbox .hint.bad { color: #9a6400; }
+  .linkbtn { margin-top: 8px; border: 0; background: var(--t); color: #fff; border-radius: 9px; padding: 8px 12px; font-weight: 800; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+  .linkbtn svg { width: 16px; height: 16px; }
+  .reset { margin-top: 14px; background: none; border: 0; padding: 6px 2px; color: var(--muted); font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+  .reset svg { width: 16px; height: 16px; }
+
+  /* ---------- Telefonas ---------- */
+  .phone { width: 392px; height: 820px; background: var(--bg); border: 11px solid #15202a; border-radius: 52px; overflow: hidden;
+           display: flex; flex-direction: column; position: relative; flex: none;
+           box-shadow: 0 30px 60px rgba(15,30,45,.22), 0 0 0 2px #2a3742 inset; }
+  .status { height: 40px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 0; font-size: 14px; font-weight: 800; color: #fff; background: var(--t); }
+  .ped .status { background: var(--p); }
+  .status .notch { width: 110px; height: 26px; background: #15202a; border-radius: 0 0 16px 16px; position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+  .status .bat { display: flex; gap: 5px; align-items: center; }
+  .status .bat i { width: 22px; height: 11px; border: 1.6px solid #fff; border-radius: 3px; position: relative; }
+  .status .bat i::after { content: ""; position: absolute; inset: 1.5px; right: 5px; background: #fff; border-radius: 1px; }
+
+  .bar { padding: 10px 20px 22px; color: #fff; background: linear-gradient(160deg, var(--t) 0%, var(--t2) 100%); flex: none; position: relative; overflow: hidden; }
+  .ped .bar { background: linear-gradient(160deg, var(--p) 0%, var(--p2) 100%); }
+  .bar::after { content: ""; position: absolute; right: -40px; bottom: -70px; width: 220px; height: 140px; border: 14px solid rgba(255,255,255,.08); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .bar .row1 { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+  .bar .mini { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.18); display: grid; place-items: center; }
+  .bar .mini svg { width: 22px; height: 22px; }
+  .bar .brand { font-weight: 800; font-size: 21px; letter-spacing: 1.2px; }
+  .bar .sub { font-size: 12.5px; opacity: .85; position: relative; z-index: 1; margin-top: 2px; }
+  .bar .back { background: rgba(255,255,255,.16); border: 0; color: #fff; border-radius: 10px; width: 34px; height: 34px; display: grid; place-items: center; }
+  .bar .ttl { font-size: 20px; font-weight: 800; }
+  .bar .hello { margin-top: 14px; font-size: 22px; font-weight: 800; position: relative; z-index: 1; }
+
+  .view { flex: 1; overflow-y: auto; padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .view::-webkit-scrollbar { width: 0; }
+  .rule { background: #fff; border-radius: 14px; padding: 10px 12px; display: flex; justify-content: space-around; box-shadow: var(--shadow); font-size: 12.5px; font-weight: 800; color: var(--t-ink); }
+  .rule span { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; line-height: 1.15; }
+  .rule svg { width: 18px; height: 18px; color: var(--t2); }
+  .ped .rule { color: var(--p-ink); } .ped .rule svg { color: var(--p2); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { position: relative; text-align: left; border: 0; background: #fff; border-radius: 18px; padding: 16px 14px 14px; box-shadow: var(--shadow); font-weight: 800; font-size: 15px; display: flex; flex-direction: column; gap: 10px; min-height: 112px; transition: transform .15s; }
+  .tile:hover { transform: translateY(-2px); }
+  .tile small { font-weight: 600; color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+  .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 0; }
+  .ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none; }
+  .ico.c { background: var(--c-soft); color: var(--c); } .ico.g { background: var(--g-soft); color: var(--g); }
+  .ico.t { background: var(--t-soft); color: var(--t2); } .ico.p { background: var(--p-soft); color: var(--p2); }
+  .ico.a { background: var(--a-soft); color: var(--a); }
+  .badge { position: absolute; top: 12px; right: 12px; background: var(--c); color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; }
+  .ped .badge { background: var(--p); }
+
+  .card { background: #fff; border-radius: 18px; padding: 15px 16px; box-shadow: var(--shadow); }
+  .card.dim { opacity: .7; }
+  .pill { display: inline-flex; gap: 5px; align-items: center; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; letter-spacing: .4px; background: var(--c-soft); color: var(--c); }
+  .pill.ok { background: var(--g-soft); color: var(--g); } .pill.wait { background: var(--a-soft); color: #8a5c00; }
+  .pill svg { width: 13px; height: 13px; stroke-width: 2.6; }
+  .kv { display: grid; grid-template-columns: 96px 1fr; gap: 3px 8px; font-size: 14.5px; }
+  .kv dt { color: var(--muted); font-weight: 700; } .kv dd { margin: 0; font-weight: 700; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 8px; font-weight: 600; }
+  .btn { display: flex; gap: 8px; justify-content: center; align-items: center; width: 100%; border: 0; border-radius: 13px; padding: 12px; font-weight: 800; background: var(--t); color: #fff; margin-top: 12px; box-shadow: 0 4px 12px rgba(29,90,115,.25); }
+  .ped .btn { background: var(--p); box-shadow: 0 4px 12px rgba(85,69,138,.25); }
+  .btn.ghost { background: #fff; color: var(--t); box-shadow: none; border: 1.5px solid #cfdfe6; }
+  .ped .btn.ghost { color: var(--p); border-color: #dcd5ee; }
+  .btn.small { display: inline-flex; width: auto; padding: 7px 13px; font-size: 13px; margin-top: 10px; border-radius: 10px; box-shadow: none; }
+  .btn:disabled { background: #b9c3cb; box-shadow: none; }
+  .btn svg { width: 18px; height: 18px; }
+  .post h3 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+  .post p { margin: 0; color: #3a4651; font-weight: 600; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .photos.two { grid-template-columns: repeat(2, 1fr); }
+  .photos svg { width: 100%; height: 84px; display: block; border-radius: 12px; }
+  .remind { display: flex; gap: 12px; align-items: center; background: var(--a-soft); border-radius: 16px; padding: 12px 14px; }
+  .remind .ico { background: #fff; color: var(--a); }
+  .q { font-weight: 800; font-size: 15px; }
+  .ans { background: var(--t-soft); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 14px; font-weight: 600; color: #24404d; }
+  .ans b { color: var(--t-ink); }
+  .ped .ans { background: var(--p-soft); color: #352c55; }
+  .seg { display: flex; background: #e8e6e0; border-radius: 12px; padding: 3px; }
+  .seg button { flex: 1; border: 0; background: transparent; border-radius: 10px; padding: 8px; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .seg button.on { background: #fff; color: var(--t); box-shadow: var(--shadow); }
+  label.f { display: block; font-weight: 800; font-size: 13px; margin: 10px 0 0; color: #3a4651; }
+  label.f:first-child { margin-top: 0; }
+  .in { width: 100%; border: 1.5px solid #e1e4e7; border-radius: 12px; padding: 10px 12px; margin-top: 5px; background: #fbfbfa; font-weight: 600; outline: none; transition: .15s; }
+  .in:focus { border-color: var(--t2); background: #fff; }
+  .ped .in:focus { border-color: var(--p2); }
+  textarea.in { min-height: 74px; resize: vertical; }
+  .chk { display: flex; gap: 10px; align-items: center; margin: 8px 0; font-size: 14.5px; }
+  .chk input { width: 19px; height: 19px; accent-color: var(--p); }
+  .warn { display: flex; gap: 10px; background: var(--a-soft); color: #7a5200; border-radius: 13px; padding: 10px 12px; font-size: 13px; font-weight: 700; }
+  .warn svg { width: 18px; height: 18px; color: var(--a); margin-top: 1px; }
+  .who { display: flex; gap: 12px; align-items: flex-start; }
+  .who b { display: block; font-weight: 800; margin-bottom: 2px; }
+  .who span { color: #4a5763; font-weight: 600; font-size: 14px; }
+  .prog { height: 8px; background: #edf0f2; border-radius: 6px; overflow: hidden; margin-top: 10px; }
+  .prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--g), #43b07a); border-radius: 6px; }
+  .step { display: flex; gap: 12px; margin: 10px 0; }
+  .num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--p-soft); color: var(--p); font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+  .say { font-style: italic; color: #3a4651; font-weight: 600; }
+  .note { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  .preview { border: 2px dashed #d5d9dd; border-radius: 18px; padding: 12px; background: #fff; }
+  .opts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .opts label { border: 1.5px solid #e1e4e7; border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .opts label:has(input:checked) { border-color: var(--t2); background: var(--t-soft); color: var(--t-ink); }
+  .opts input { display: none; }
+  .sectiontitle { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 800; margin: 6px 2px 0; }
+  .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+
+  .tabbar { flex: none; display: flex; justify-content: space-around; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 8px 6px 14px; }
+  .tabbar button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; color: #98a2ab; padding: 4px 6px; min-width: 58px; position: relative; }
+  .tabbar button.on { color: var(--t); }
+  .ped .tabbar button.on { color: var(--p); }
+  .tabbar .dot { position: absolute; top: 0; right: 14px; width: 9px; height: 9px; background: var(--c); border-radius: 50%; border: 2px solid #fff; }
+
+  .toast { position: absolute; left: 18px; right: 18px; bottom: 86px; background: #1c2731; color: #fff; border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: 14px; text-align: center;
+           opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+  .toast.on { opacity: 1; transform: none; }
+
+  /* ---------- Plakatas ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(20,30,40,.55); display: none; place-items: center; z-index: 10; padding: 16px; }
+  .overlay.on { display: grid; }
+  .poster { background: #fff; width: min(540px, 100%); border-radius: 22px; overflow: hidden; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+  .poster .top { background: linear-gradient(160deg, var(--t), var(--t2)); color: #fff; padding: 28px 24px 22px; }
+  .poster .top .brand { font-size: 48px; font-weight: 800; letter-spacing: 4px; line-height: 1; display: flex; gap: 12px; justify-content: center; align-items: center; }
+  .poster .top .brand svg { width: 46px; height: 46px; stroke-width: 2.2; }
+  .poster .top .org { font-size: 15px; opacity: .9; margin-top: 8px; }
+  .poster h3 { font-size: 22px; margin: 22px 20px 0; font-weight: 800; }
+  .poster .code { width: 250px; height: 250px; max-width: 70%; margin: 16px auto 8px; padding: 10px; border: 3px solid var(--t); border-radius: 20px; }
+  .poster .scan { font-size: 19px; font-weight: 800; }
+  .poster .rulebar { margin-top: 18px; background: var(--t); color: #fff; padding: 12px; font-weight: 800; }
+  .poster .small { font-size: 12px; color: var(--muted); padding: 10px 16px 0; word-break: break-all; }
+  .poster .acts { display: flex; gap: 8px; justify-content: center; padding: 14px 16px 20px; }
+  .poster .acts button { border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 800; background: var(--t); color: #fff; }
+  .poster .acts button.ghost { background: #eef0f2; color: var(--ink); }
+  @media print {
+    body { background: #fff; }
+    .stage { display: none !important; }
+    .overlay { position: static; display: grid !important; background: none; padding: 0; }
+    .poster { box-shadow: none; width: 100%; border-radius: 0; }
+    .poster .acts { display: none; }
+  }
+
+  /* ---------- Tikras telefonas ---------- */
+  @media (max-width: 860px) {
+    .stage { padding: 0; gap: 0; display: block; background: var(--bg); }
+    .side { display: none; }
+    .phone { width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+    .status { display: none; }
+    .bar { padding-top: calc(16px + env(safe-area-inset-top)); }
+    .tabbar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .mobile-roles { display: flex !important; }
+  }
+  .mobile-roles { display: none; gap: 4px; padding: 6px 10px; background: #15202a; flex: none; }
+  .mobile-roles button { flex: 1; border: 0; border-radius: 8px; padding: 6px; font-weight: 800; font-size: 12.5px; background: transparent; color: #aab4bd; }
+  .mobile-roles button.on { background: #fff; color: #15202a; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side" id="side">
+    <div class="logo"><div class="mark"><span data-ic="bridge"></span></div><h1>TILTAS</h1></div>
+    <div class="lead">Viena bendravimo svetainė Raseinių r. Ariogalos lopšeliui-darželiui: tėvams ir pedagogams.</div>
+    <span class="proto">Studentų projekto prototipas · visi duomenys išgalvoti</span>
+    <div class="roles">
+      <button data-role="tevai" class="t"><span data-ic="users"></span>Tėvų dalis</button>
+      <button data-role="ped" class="p"><span data-ic="teacher"></span>Pedagogų dalis</button>
+    </div>
+    <div class="panel" id="why"></div>
+    <div class="rule3">Taisyklė tėvams: <b>rašome TILTE · kalbamės gyvai · skubiai skambiname</b>.</div>
+    <div class="panel qrbox">
+      <div class="code" id="qrSmall"></div>
+      <div>
+        <div class="k">Atidaryk telefone</div>
+        <div style="font-size:13.5px">Nuskenuokite – TILTAS atsidarys telefone.</div>
+        <input id="qrUrl" aria-label="Svetainės adresas QR kodui" spellcheck="false">
+        <div class="hint" id="qrHint"></div>
+        <button class="linkbtn" id="qrPoster"><span data-ic="print"></span>QR plakatas rūbinei</button>
+      </div>
+    </div>
+    <button class="reset" id="reset"><span data-ic="reset"></span>Atstatyti demonstraciją</button>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="mobile-roles">
+      <button data-role="tevai">Tėvams</button>
+      <button data-role="ped">Pedagogams</button>
+    </div>
+    <div class="status"><span>9:41</span><span class="notch"></span><span class="bat">5G <i></i></span></div>
+    <div class="bar" id="bar"></div>
+    <div class="view" id="view"></div>
+    <nav class="tabbar" id="tabbar"></nav>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="poster">
+    <div class="top">
+      <div class="brand"><span data-ic="bridge"></span>TILTAS</div>
+      <div class="org">Ariogalos lopšelis-darželis · bendravimo svetainė tėvams</div>
+    </div>
+    <h3>Visa svarbi darželio informacija – vienoje vietoje</h3>
+    <div class="code" id="qrBig"></div>
+    <div class="scan">Nuskenuokite telefono kamera</div>
+    <div class="note">Programėlės diegti nereikia</div>
+    <div class="rulebar">Rašome TILTE · Kalbamės gyvai · Skubiai skambiname</div>
+    <div class="small" id="qrBigUrl"></div>
+    <div class="acts"><button id="doPrint">Spausdinti</button><button class="ghost" id="closePoster">Uždaryti</button></div>
+  </div>
+</div>
+
+<script>
+/* qrcode-generator 1.4.4 (c) Kazuhiko Arase, MIT licencija */
+var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+
+</script>
+<script>
+(function () {
+  "use strict";
+  const PUBLIC_URL = "https://tiltas-ariogala.netlify.app/";
+
+  // ---------------- Piktogramos ----------------
+  const P = {
+    bridge: '<path d="M2 18c3.5-8 16.5-8 20 0"/><path d="M6.5 13.2V19M12 11.4V19M17.5 13.2V19"/><path d="M1.5 19h21"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>',
+    bell: '<path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+    chat: '<path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/>',
+    pin: '<path d="M12 21.5s-7-6-7-11.3a7 7 0 1 1 14 0c0 5.3-7 11.3-7 11.3z"/><circle cx="12" cy="10" r="2.6"/>',
+    star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+    edit: '<path d="M4 20h4.5L19.5 9 15 4.5 4 15.5z"/><path d="m13.5 6 4.5 4.5"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    checks: '<path d="m2 12.5 4.5 4.5L15 8.5"/><path d="m12 16 1 1 9-9.5"/>',
+    send: '<path d="M21.5 2.5 10.5 13.5"/><path d="m21.5 2.5-7 19-4-8-8-4z"/>',
+    forward: '<path d="m15 5 6 6-6 6"/><path d="M21 11H9.5A5.5 5.5 0 0 0 4 16.5V20"/>',
+    doc: '<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
+    cards: '<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/>',
+    help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.7 2.4c-.7.3-1.2 1-1.2 1.8v.5M12 17.2h.01"/>',
+    left: '<path d="m15 18-6-6 6-6"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/>',
+    teacher: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/>',
+    phone: '<path d="M5 3.5h3l1.5 4.5-2 1.3a12 12 0 0 0 7.2 7.2l1.3-2 4.5 1.5v3a2 2 0 0 1-2 2A17.5 17.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
+    talk: '<path d="M7 8h10M7 12h6"/><path d="M4 4h16v12H9l-5 4z"/>',
+    alert: '<path d="M12 3 2 20h20z"/><path d="M12 9.5v4.5M12 17h.01"/>',
+    print: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+    reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    thumb: '<path d="M7 10v11H3V10zM7 10l4-7a2.5 2.5 0 0 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.4 7.5a2 2 0 0 1-2 1.7H7"/>',
+    calendar: '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+    heart: '<path d="M12 20.5s-8.5-5-8.5-11A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9c0 6-8.5 11-8.5 11z"/>',
+    sick: '<circle cx="12" cy="12" r="9.5"/><path d="M8 15.5c1.2-1 2.5-1.5 4-1.5s2.8.5 4 1.5M9 9.5h.01M15 9.5h.01"/>',
+    puzzle: '<path d="M10 3.5h4v3a1.5 1.5 0 1 0 3 0v-3h3.5V8h-3a1.5 1.5 0 1 0 0 3h3v9.5H17v-3a1.5 1.5 0 1 0-3 0v3H3.5V17h3a1.5 1.5 0 1 0 0-3h-3V3.5H10z"/>',
+    lock: '<rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'
+  };
+  const ic = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
+  document.querySelectorAll("[data-ic]").forEach((el) => (el.outerHTML = ic(el.dataset.ic)));
+
+  // Iliustracijos vietoje vaikų nuotraukų (be tikrų vaikų)
+  const ART = {
+    cookies: ["#fde6cf", "#f3b27a", '<circle cx="34" cy="50" r="14" fill="#c9773b"/><circle cx="34" cy="50" r="10" fill="#e39a5a"/><circle cx="66" cy="44" r="12" fill="#c9773b"/><circle cx="66" cy="44" r="8.5" fill="#e8a768"/><circle cx="31" cy="47" r="1.6" fill="#7a4520"/><circle cx="37" cy="53" r="1.6" fill="#7a4520"/><circle cx="68" cy="42" r="1.5" fill="#7a4520"/>'],
+    paint: ["#e3f0f7", "#9cc8de", '<rect x="18" y="26" width="40" height="34" rx="4" fill="#fff"/><circle cx="30" cy="38" r="5" fill="#e0694f"/><path d="M24 54l10-9 8 6 8-10 4 13z" fill="#2f8a5b"/><path d="M70 24l8 30" stroke="#c98a12" stroke-width="4" stroke-linecap="round"/><path d="M78 54l2 7-5-3z" fill="#55458a"/>'],
+    blocks: ["#ece8f8", "#b6a8e0", '<rect x="20" y="44" width="20" height="20" rx="3" fill="#e0694f"/><rect x="42" y="44" width="20" height="20" rx="3" fill="#2f7f9c"/><rect x="31" y="22" width="20" height="20" rx="3" fill="#c98a12"/><rect x="66" y="50" width="14" height="14" rx="3" fill="#2f8a5b"/>'],
+    leaves: ["#fdf0d9", "#f0c372", '<path d="M30 60c-8-14 4-30 22-30-2 18-10 30-22 30z" fill="#d9822b"/><path d="M30 60 48 34" stroke="#8a4f12" stroke-width="2"/><path d="M60 64c-4-12 6-22 18-20-2 12-8 20-18 20z" fill="#c9502f"/>'],
+    park: ["#e5f4ec", "#9fd3b4", '<circle cx="74" cy="22" r="8" fill="#f3c34f"/><path d="M0 66c20-14 40-14 60-4s30 4 40-2v20H0z" fill="#5fae7f"/><rect x="28" y="36" width="4" height="22" fill="#7a5a3a"/><circle cx="30" cy="32" r="12" fill="#2f8a5b"/>']
+  };
+  const art = (k) => { const [a, b, body] = ART[k]; return `<svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="70" fill="url(#g${k})"/>${body}</svg>`; };
+
+  // ---------------- Pradiniai (išgalvoti) duomenys ----------------
+  const FAMILIES = 15;
+  const seed = () => ({
+    role: "tevai", screen: "home",
+    messages: [
+      { id: 1, kas: "Reikalinga atnaujinta vaiko sveikatos pažyma.", kada: "", ko: "Pažymą atnešti grupės mokytojams.", iki: "iki lapkričio 28 d.", date: "lapkričio 18 d.", read: 11, me: false },
+      { id: 2, kas: "Gruodžio 24 d. darželis dirba iki 15 val.", kada: "gruodžio 24 d.", ko: "Pasiimti vaikus iki 15 val.", iki: "", date: "lapkričio 12 d.", read: 14, me: true }
+    ],
+    posts: [
+      { title: "Šiandien kepėme meduolius", text: "Vaikai patys puošė meduolius ir vaišino draugus.", photos: ["cookies", "paint", "blocks"], date: "Šiandien, 13:20" },
+      { title: "Savaitės tema „Rudenėlis“", text: "Lapų spaudai, pasivaikščiojimas parke ir rudens dainos.", photos: ["leaves", "park"], date: "Pirmadienį" }
+    ],
+    forum: [
+      { id: 1, q: "Ar galima vaikui atsinešti žaislą iš namų?", by: "Tėvai · Ežiukų grupė", a: "Žaislus prašome palikti namuose, nes jie dažnai pasimeta. Penktadieniais vyksta „Žaislų diena“ – tada galima.", aBy: "Grupės mokytoja", votes: 6, faq: true, voted: false },
+      { id: 2, q: "Siūlymas: bendra tėvų ir vaikų talka darželio kieme", by: "Tėvai · Ežiukų grupė", a: "Ačiū! Aptarsime ir datą paskelbsime skiltyje „Svarbu“.", aBy: "Administracija", votes: 4, faq: false, voted: false },
+      { id: 3, q: "Nuo kokios temperatūros vaiko neleisti į darželį?", by: "Tėvai · Ežiukų grupė", a: "Vaikas su karščiavimu ar ryškiais ligos požymiais į darželį nevedamas. Tikslią tvarką rasite skiltyje „Kur kreiptis“.", aBy: "Grupės mokytoja", votes: 9, faq: true, voted: false }
+    ],
+    handoffs: [
+      { id: 1, group: "Ežiukai", about: "Fizinio krūvio apribojimas (iki gruodžio 15 d.)", to: ["Fizinio ugdymo mokytoja", "Muzikos mokytoja", "Mokytojo padėjėja"], seen: ["Muzikos mokytoja"], date: "Šiandien, 8:20" }
+    ],
+    booked: null, survey: null,
+    draft: { kas: "", kada: "", ko: "", iki: "" },
+    faqOnly: false, nextId: 10
+  });
+  let S;
+  try { S = JSON.parse(localStorage.getItem("tiltas-demo-v2")) || seed(); } catch (e) { S = seed(); }
+  const save = () => { try { localStorage.setItem("tiltas-demo-v2", JSON.stringify(S)); } catch (e) {} };
+
+  // ---------------- Kokią problemą sprendžia ----------------
+  const WHY = {
+    "tevai:home": ["Viena vieta vietoje šešių kanalų", "Pedagogai su tėvais bendrauja šešiais būdais, o direktorė viena iš sunkumų priežasčių nurodė per daug informavimo kanalų.", [["54 %", "tėvų norėtų visą svarbią informaciją matyti vienoje vietoje"], ["41 %", "tėvų: bendradarbiauti labiausiai padėtų vienas pagrindinis kanalas"]]],
+    "tevai:svarbu": ["Vienodai suprantama ir patvirtinta", "Kiekvienas svarbus pranešimas rašomas tomis pačiomis eilutėmis, o tėvai paspaudžia „Perskaičiau“.", [["46 %", "pedagogų: tėvai skirtingai supranta žinutę"], ["46 %", "pedagogų: trūksta tėvų atsakymo ar patvirtinimo"]]],
+    "tevai:diena": ["Kasdienybė ir priminimai vienoje vietoje", "Pakeičia grupių „Facebook“ grupes. Nuotraukos matomos tik grupės tėvams ir skelbiamos tik gavus sutikimą.", [["48 %", "tėvų pageidauja priminimų apie renginius"], ["59 %", "tėvų dabar informaciją gauna socialiniuose tinkluose"]]],
+    "tevai:forumas": ["Tėvų balsas ir mažiau pakartotinių klausimų", "Atsakymą mato visi grupės tėvai, o dažniausi klausimai surenkami vienoje vietoje.", [["31 %", "pedagogų daugiausia laiko sugaišta kartodami tą pačią informaciją"]]],
+    "tevai:kreiptis": ["Aišku, į ką kreiptis", "Direktorė nurodė, kad sunkiausi yra individualūs pokalbiai apie vaiką ir sudėtingos situacijos.", [["3–5", "kartus per mėnesį direktorei tenka aiškintis nesusipratimus"]]],
+    "tevai:nuomone": ["Grįžtamasis ryšys", "Direktorės nuomone, viena iš sunkumų priežasčių – nėra grįžtamojo ryšio būdo. Trijų klausimų apklausa kartą per ketvirtį.", []],
+    "ped:home": ["Pagalba pedagogams", "Paruošti pranešimai, matoma, kas perskaitė, o informacija apie vaiką pasiekia visus darbuotojus.", [["31 %", "pedagogų priemonei skirtų laiko tik pakeitę esamą veiklą – todėl TILTAS pakeičia kitus kanalus"]]],
+    "ped:naujas": ["Pranešimas per minutę", "Keturios eilutės: kas, kada, ko prašome, iki kada. Pranešimas iškart atsiranda tėvų skiltyje „Svarbu“.", [["38 %", "tėvų nori trumpų ir aiškių pranešimų"]]],
+    "ped:busena": ["Matyti, kas perskaitė", "Priminti reikia tik tiems, kurie nepatvirtino, o ne visiems iš naujo.", [["", "Pedagogų sėkmės požymis: „laiku perskaityta informacija ir patvirtinimas, kad perskaitė“"]]],
+    "ped:klausimai": ["Atsakymas vienam – matomas visiems", "Į tėvų klausimą atsakoma vieną kartą, atsakymą mato visi grupės tėvai.", []],
+    "ped:perduok": ["Informacija nepasimeta tarp darbuotojų", "Direktorės pavyzdys: mama pasakė mokytojoms, kad vaikas susilaužė raktikaulį, bet fizinio ugdymo mokytoja apie tai nesužinojo.", [["", "Sveikatos detalės svetainėje neskelbiamos – tik žinia, kad reikia pasitikslinti."]]],
+    "ped:sablonai": ["Paruošti pranešimai", "Redaguojami pavyzdžiai dažniausioms situacijoms – sutaupo laiko ir užtikrina vienodą struktūrą.", []],
+    "ped:korteles": ["Pagalba jautriuose pokalbiuose", "Keturių žingsnių struktūra: pastebėjimas, rūpestis, pasiūlymas, susitarimas.", [["46 %", "pedagogų: sunkiausios – sudėtingos situacijos ir nesutarimai"], ["31 %", "pedagogų norėtų pagalbos kalbantis jautriomis temomis"]]],
+    "ped:kortele": ["Pagalba jautriuose pokalbiuose", "Pavyzdžiai paimti iš apklausų: tėvai neigia raidos vertinimo poreikį, veda sergančius vaikus.", []],
+    "ped:instrukcija": ["Lengva naudoti be mokymų", "Direktorė: priemonę turi būti lengva naudoti be papildomo mokymo; tėvams svarbiausia – paprastumas (82 %).", []]
+  };
+
+  // ---------------- Pagalbinės ----------------
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let toastTimer;
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2300); }
+  function go(screen, extra) { S.screen = screen; if (extra) Object.assign(S, extra); save(); render(); $("#view").scrollTop = 0; }
+  const unread = () => S.messages.filter((m) => !m.me).length;
+  const unanswered = () => S.forum.filter((f) => !f.a).length;
+  const handoffsOpen = () => S.handoffs.filter((h) => h.seen.length < h.to.length).length;
+
+  function bar(title, sub) {
+    const ped = S.role === "ped";
+    if (S.screen === "home") return `<div class="row1"><span class="mini">${ic("bridge")}</span><span class="brand">TILTAS</span></div>
+      <div class="sub">Ariogalos lopšelis-darželis · ${ped ? "pedagogams" : "Ežiukų grupė"}</div>
+      <div class="hello">${ped ? "Laba diena, Rasa!" : "Labas, tėveliai!"}</div>`;
+    const backTo = S.screen === "kortele" ? "korteles" : "home";
+    return `<div class="row1"><button class="back" data-go="${backTo}" aria-label="Atgal">${ic("left")}</button><div><div class="ttl">${title}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div></div>`;
+  }
+  const msgLines = (m) => `<dl class="kv"><dt>Kas</dt><dd>${esc(m.kas)}</dd>${m.kada ? `<dt>Kada</dt><dd>${esc(m.kada)}</dd>` : ""}<dt>Ko prašome</dt><dd>${esc(m.ko)}</dd>${m.iki ? `<dt>Iki kada</dt><dd>${esc(m.iki)}</dd>` : ""}</dl>`;
+  const rule = () => `<div class="rule"><span>${ic("edit")}Rašome TILTE</span><span>${ic("talk")}Kalbamės gyvai</span><span>${ic("phone")}Skubiai skambiname</span></div>`;
+
+  // ---------------- Tėvų ekranai ----------------
+  const T = {
+    home: () => [bar(), `
+      ${rule()}
+      <div class="grid">
+        <button class="tile" data-go="svarbu"><span class="ico c">${ic("bell")}</span>Svarbu<small>Pranešimai su patvirtinimu</small>${unread() ? `<span class="badge">${unread()}</span>` : ""}</button>
+        <button class="tile" data-go="diena"><span class="ico g">${ic("sun")}</span>Mūsų diena<small>Veiklos, nuotraukos, priminimai</small></button>
+        <button class="tile" data-go="forumas"><span class="ico t">${ic("chat")}</span>Klausimai<small>Klauskite ir siūlykite</small></button>
+        <button class="tile" data-go="kreiptis"><span class="ico p">${ic("pin")}</span>Kur kreiptis<small>Kas už ką atsakingas</small></button>
+        <button class="tile wide" data-go="nuomone"><span class="ico a">${ic("star")}</span><div>Jūsų nuomonė<br><small>3 klausimai, 1 minutė</small></div></button>
+      </div>
+      <div class="remind"><span class="ico">${ic("calendar")}</span><div><b>Rytoj – rudens šventė lauke</b><div class="note">Apsirenkite pagal orą · 10:00</div></div></div>`],
+
+    svarbu: () => [bar("Svarbu", "Ežiukų grupė"), S.messages.slice().sort((a, b) => b.id - a.id).map((m) => `
+      <div class="card ${m.me ? "dim" : ""}">
+        <span class="pill ${m.me ? "ok" : ""}">${m.me ? ic("check") + "PERSKAITYTA" : ic("bell") + "SVARBU"}</span>
+        ${msgLines(m)}
+        ${m.me ? "" : `<button class="btn" data-read="${m.id}">${ic("check")}Perskaičiau</button>`}
+        <div class="meta">Paskelbta ${esc(m.date)}</div>
+      </div>`).join("") + `<div class="note" style="padding:0 4px">Kiekvienas svarbus pranešimas rašomas tomis pačiomis eilutėmis: kas, kada, ko prašome, iki kada.</div>`],
+
+    diena: () => [bar("Mūsų diena", "Ežiukų grupė"), `
+      <div class="remind"><span class="ico">${ic("calendar")}</span><div><b>Priminimas: rytoj rudens šventė</b><div class="note">Penktadienį 10:00 lauke – apsirenkite pagal orą</div></div></div>
+      ${S.posts.map((p) => `
+      <div class="card post">
+        <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+        <div class="photos ${p.photos.length === 2 ? "two" : ""}">${p.photos.map(art).join("")}</div>
+        <div class="meta">${esc(p.date)} · ${ic("lock").replace('class="i"', 'class="i" style="width:12px;height:12px;vertical-align:-1px"')} matoma tik grupės tėvams</div>
+      </div>`).join("")}`],
+
+    forumas: () => {
+      const list = S.forum.filter((f) => !S.faqOnly || f.faq).slice().sort((a, b) => b.id - a.id);
+      return [bar("Klausimai ir pasiūlymai", "Ežiukų grupė"), `
+        <div class="seg"><button data-faq="0" class="${S.faqOnly ? "" : "on"}">Visi</button><button data-faq="1" class="${S.faqOnly ? "on" : ""}">Dažniausi klausimai</button></div>
+        <div class="card">
+          <label class="f" for="newq">Jūsų klausimas ar pasiūlymas</label>
+          <textarea class="in" id="newq" placeholder="Pvz.: Kada vyks tėvų susirinkimas?"></textarea>
+          <button class="btn" data-ask>${ic("send")}Paskelbti</button>
+        </div>
+        ${list.map((f) => `
+        <div class="card">
+          <div class="q">${esc(f.q)}</div><div class="meta" style="margin-top:2px">${esc(f.by)}</div>
+          ${f.a ? `<div class="ans"><b>${esc(f.aBy)}:</b> ${esc(f.a)}</div>` : `<span class="pill wait" style="margin:10px 0 0">Laukia atsakymo · per 2 darbo dienas</span>`}
+          <button class="btn small ghost" data-vote="${f.id}">${ic("thumb")}${f.voted ? "Pritariate" : "Pritariu"} · ${f.votes}</button>
+        </div>`).join("")}`];
+    },
+
+    kreiptis: () => [bar("Kur kreiptis"), `
+      <div class="card who"><span class="ico t">${ic("users")}</span><div><b>Kasdieniai klausimai, savijauta</b><span>Grupės mokytojai – gyvai arba skiltyje „Klausimai“.</span></div></div>
+      <div class="card who"><span class="ico p">${ic("puzzle")}</span><div><b>Vaiko raida, kalba, elgesys</b><span>Švietimo pagalbos specialistai, vaiko gerovės komisija.</span></div></div>
+      <div class="card who"><span class="ico g">${ic("doc")}</span><div><b>Ugdymas, pasiūlymai, skundai</b><span>Direktorės pavaduotoja ugdymui.</span></div></div>
+      <div class="card who"><span class="ico a">${ic("calendar")}</span><div><b>Dokumentai, mokestis, lankomumas</b><span>Administracija.</span></div></div>
+      <div class="card who" style="background:var(--c-soft)"><span class="ico c" style="background:#fff">${ic("phone")}</span><div><b>Skubu – vaiko sveikata dienos metu</b><span>Skambinkite grupei arba darželiui – rašyti nereikia.</span></div></div>
+      <div class="sectiontitle">Registracija pokalbiui</div>
+      ${S.booked ? `<div class="card"><span class="pill ok">${ic("check")}UŽREGISTRUOTA</span><div class="q">${esc(S.booked)}</div><div class="meta">Patvirtinimą gausite skiltyje „Svarbu“.</div></div>` : `
+      <div class="card">
+        <label class="f" for="bwho">Su kuo norite pasikalbėti?</label>
+        <select class="in" id="bwho"><option>Grupės mokytoja</option><option>Logopedė</option><option>Direktorės pavaduotoja ugdymui</option></select>
+        <label class="f" for="bwhen">Patogus laikas</label>
+        <select class="in" id="bwhen"><option>Pirmadienis, 16.30</option><option>Trečiadienis, 8.00</option><option>Ketvirtadienis, 17.00</option></select>
+        <button class="btn" data-book>${ic("calendar")}Užsiregistruoti</button>
+      </div>`}`],
+
+    nuomone: () => [bar("Jūsų nuomonė", "Trumpa apklausa kartą per ketvirtį"), S.survey ? `
+      <div class="card" style="text-align:center;padding:28px 18px"><span class="ico g" style="margin:0 auto 10px;width:56px;height:56px">${ic("heart")}</span><div class="q">Ačiū!</div><div class="note">Jūsų atsakymai padės tobulinti bendravimą su darželiu.</div></div>` : `
+      ${[["q1", "Ar per pastaruosius tris mėnesius TILTE visada radote reikiamą informaciją?"], ["q2", "Ar darželio pranešimai buvo aiškūs?"]].map(([n, t]) => `
+        <div class="card"><div class="q">${t}</div><div class="opts">${["Taip", "Iš dalies", "Ne"].map((o) => `<label><input type="radio" name="${n}" value="${o}">${o}</label>`).join("")}</div></div>`).join("")}
+      <div class="card"><label class="q" for="q3">Ką norėtumėte pakeisti bendraujant su darželiu?</label><textarea class="in" id="q3" style="margin-top:8px"></textarea></div>
+      <button class="btn" data-survey>${ic("send")}Siųsti</button>`]
+  };
+
+  // ---------------- Pedagogų ekranai ----------------
+  const CARDS = {
+    raida: { title: "Poreikis įvertinti vaiko raidą", icon: "puzzle",
+      steps: [["Pastebėjimas", "„Per pastarąsias kelias savaites pastebėjome, kad…“", "Tik konkretūs faktai, be vertinimų ir diagnozių."],
+              ["Rūpestis", "„Mums svarbu, kad vaikas gautų pagalbą laiku, kol ji duoda daugiausia naudos.“", ""],
+              ["Pasiūlymas", "„Siūlome pasikonsultuoti su mūsų švietimo pagalbos specialistais ir, jei reikės, kreiptis dėl raidos įvertinimo. Paaiškinsime, kaip tai vyksta.“", ""],
+              ["Susitarimas", "„Susitarkime: mes…, jūs…. Vėl pasikalbėkime (data).“", "Susitarimą įrašykite – kitas pokalbis prasideda nuo jo."]],
+      avoid: "Lyginimo su kitais vaikais, diagnozių, kaltinimų, pokalbio prie kitų tėvų ar prie vaiko." },
+    liga: { title: "Sergantis vaikas ir sveikatos taisyklės", icon: "sick",
+      steps: [["Pastebėjimas", "„Šiandien ryte pastebėjome, kad … (karščiuoja, stipriai sloguoja, kosti).“", "Tik tai, ką matėte, be išvadų apie ligą."],
+              ["Rūpestis", "„Mums rūpi, kad vaikas greičiau pasveiktų, o kiti vaikai neužsikrėstų.“", ""],
+              ["Pasiūlymas", "„Pagal darželio sveikatos tvarką vaikas su tokiais požymiais turėtų pabūti namuose. Prašome jį pasiimti, o prireikus – pasikonsultuoti su gydytoju.“", "Tikslią tvarką suderinti su darželio taisyklėmis."],
+              ["Susitarimas", "„Susitarkime: kai vaikas pasveiks, parašykite TILTE, kada jis grįš.“", ""]],
+      avoid: "Kaltinimų („vėl atvedėte sergantį“), diagnozių, pokalbio prie kitų tėvų." }
+  };
+  const TEMPLATES = [
+    ["Dokumentų priminimas", "doc", { kas: "Reikalingas užpildytas dokumentas (…).", kada: "", ko: "Dokumentą atnešti grupės mokytojams.", iki: "iki (data)" }],
+    ["Išvyka ar ekskursija", "pin", { kas: "Grupė vyks į (vieta).", kada: "(data, laikas)", ko: "Patvirtinti sutikimą ir aprengti vaiką pagal orą.", iki: "iki (data)" }],
+    ["Darbo laiko pakeitimas", "calendar", { kas: "Keičiasi darželio darbo laikas.", kada: "(data)", ko: "Pasiimti vaikus iki (val.).", iki: "" }],
+    ["Užkrečiama liga grupėje", "alert", { kas: "Grupėje nustatytas (ligos) atvejis.", kada: "", ko: "Stebėti vaiko savijautą; atsiradus požymiams, likti namuose.", iki: "" }],
+    ["Šventė ar renginys", "star", { kas: "Vyks (renginys).", kada: "(data, laikas)", ko: "(ką atsinešti ar kaip pasiruošti)", iki: "" }],
+    ["Tėvų susirinkimas", "users", { kas: "Vyks grupės tėvų susirinkimas.", kada: "(data, laikas)", ko: "Patvirtinti, ar dalyvausite.", iki: "iki (data)" }]
+  ];
+
+  const PD = {
+    home: () => [bar(), `
+      ${rule()}
+      <div class="grid">
+        <button class="tile" data-go="naujas"><span class="ico p">${ic("edit")}</span>Naujas pranešimas<small>Keturios eilutės</small></button>
+        <button class="tile" data-go="busena"><span class="ico g">${ic("checks")}</span>Kas perskaitė<small>Patvirtinimai</small></button>
+        <button class="tile" data-go="klausimai"><span class="ico t">${ic("chat")}</span>Tėvų klausimai<small>Atsakymas – visiems</small>${unanswered() ? `<span class="badge">${unanswered()}</span>` : ""}</button>
+        <button class="tile" data-go="perduok"><span class="ico c">${ic("forward")}</span>Perduok toliau<small>Info apie vaiką</small>${handoffsOpen() ? `<span class="badge">${handoffsOpen()}</span>` : ""}</button>
+        <button class="tile" data-go="sablonai"><span class="ico a">${ic("doc")}</span>Žinučių pavyzdžiai<small>Paruošti tekstai</small></button>
+        <button class="tile" data-go="korteles"><span class="ico p">${ic("cards")}</span>Pokalbių kortelės<small>Jautrūs pokalbiai</small></button>
+        <button class="tile wide" data-go="instrukcija"><span class="ico t">${ic("help")}</span><div>Instrukcija<br><small>Kaip naudotis TILTU – 5 taisyklės</small></div></button>
+      </div>`],
+
+    naujas: () => { const d = S.draft; return [bar("Naujas pranešimas", "Skelbiama tėvų skiltyje „Svarbu“"), `
+      <div class="card">
+        <label class="f" for="d-kas">Kas?</label><input class="in" id="d-kas" value="${esc(d.kas)}" placeholder="Pvz.: Reikalinga sveikatos pažyma">
+        <label class="f" for="d-kada">Kada? <span class="note">(nebūtina)</span></label><input class="in" id="d-kada" value="${esc(d.kada)}" placeholder="Pvz.: gruodžio 5 d., 10 val.">
+        <label class="f" for="d-ko">Ko prašome?</label><input class="in" id="d-ko" value="${esc(d.ko)}" placeholder="Pvz.: Atnešti grupės mokytojams">
+        <label class="f" for="d-iki">Iki kada? <span class="note">(nebūtina)</span></label><input class="in" id="d-iki" value="${esc(d.iki)}" placeholder="Pvz.: iki gruodžio 1 d.">
+      </div>
+      <div class="sectiontitle">Taip matys tėvai</div>
+      <div class="preview" id="pv"></div>
+      <button class="btn" data-publish>${ic("send")}Paskelbti tėvams</button>
+      <button class="btn ghost" data-go="sablonai">${ic("doc")}Pasirinkti pavyzdį</button>`]; },
+
+    busena: () => [bar("Kas perskaitė", "Ežiukų grupė · " + FAMILIES + " šeimų"), S.messages.slice().sort((a, b) => b.id - a.id).map((m) => {
+      const n = m.read + (m.me ? 1 : 0), left = FAMILIES - n;
+      return `<div class="card">
+        <div class="q">${esc(m.kas)}</div>
+        <div class="prog"><i style="width:${Math.round(100 * n / FAMILIES)}%"></i></div>
+        <div class="row"><div class="meta">Perskaitė <b style="color:var(--ink)">${n} iš ${FAMILIES}</b> šeimų</div><div class="meta">${esc(m.date)}</div></div>
+        ${left > 0 ? `<button class="btn small ghost" data-remind="${left}">${ic("bell")}Priminti ${left} šeimoms</button>` : `<span class="pill ok" style="margin:10px 0 0">${ic("check")}VISOS ŠEIMOS PATVIRTINO</span>`}
+      </div>`; }).join("")],
+
+    klausimai: () => { const open = S.forum.filter((f) => !f.a), done = S.forum.filter((f) => f.a);
+      return [bar("Tėvų klausimai", "Atsakymą matys visi grupės tėvai"), `
+        ${open.length ? open.map((f) => `
+          <div class="card"><div class="q">${esc(f.q)}</div><div class="meta" style="margin-top:2px">${esc(f.by)}</div>
+          <textarea class="in" id="ans-${f.id}" placeholder="Jūsų atsakymas" style="margin-top:10px"></textarea>
+          <label class="chk"><input type="checkbox" id="faq-${f.id}"> Įtraukti į „Dažniausius klausimus“</label>
+          <button class="btn small" data-answer="${f.id}">${ic("send")}Atsakyti</button></div>`).join("") : `<div class="card"><span class="pill ok">${ic("check")}VISKAS ATSAKYTA</span><div class="note">Naujų tėvų klausimų nėra.</div></div>`}
+        <div class="sectiontitle">Atsakyta</div>
+        ${done.map((f) => `<div class="card dim"><div class="q">${esc(f.q)}</div><div class="ans">${esc(f.a)}</div></div>`).join("")}`]; },
+
+    perduok: () => [bar("Perduok toliau", "Kad informacija apie vaiką nepasimestų"), `
+      <div class="card">
+        <div class="note" style="margin-bottom:8px">Tėvai pranešė svarbią informaciją apie vaiką? Pažymėkite, kas turi apie tai žinoti.</div>
+        <label class="f" for="h-group">Grupė</label><select class="in" id="h-group"><option>Ežiukai</option><option>Boružėlės</option></select>
+        <label class="f" for="h-about">Apie ką (be sveikatos detalių)</label><input class="in" id="h-about" placeholder="Pvz.: Fizinio krūvio apribojimas iki gruodžio 1 d.">
+        <div class="f" style="font-weight:800;font-size:13px;margin-top:10px">Kas turi žinoti</div>
+        ${["Fizinio ugdymo mokytoja", "Muzikos mokytoja", "Mokytojo padėjėja", "Logopedė"].map((w) => `<label class="chk"><input type="checkbox" value="${w}" class="h-to"> ${w}</label>`).join("")}
+        <div class="warn">${ic("lock")}<span>Sveikatos detalės čia nerašomos – jas pasitikslinkite su grupės mokytoja arba įstaigos sistemoje.</span></div>
+        <button class="btn" data-handoff>${ic("forward")}Perduoti</button>
+      </div>
+      <div class="sectiontitle">Perduota informacija</div>
+      ${S.handoffs.slice().sort((a, b) => b.id - a.id).map((h) => `
+        <div class="card">
+          <div class="q">${esc(h.group)}: ${esc(h.about)}</div><div class="meta" style="margin-top:2px">${esc(h.date)}</div>
+          ${h.to.map((w) => `<div class="row" style="margin-top:9px"><span>${esc(w)}</span>${h.seen.includes(w) ? `<span class="pill ok" style="margin:0">${ic("check")}SUSIPAŽINO</span>` : `<button class="btn small ghost" style="margin:0" data-seen="${h.id}|${esc(w)}">Pažymėti</button>`}</div>`).join("")}
+        </div>`).join("")}`],
+
+    sablonai: () => [bar("Žinučių pavyzdžiai", "Pasirinkite ir pakoreguokite"), TEMPLATES.map(([name, icon, t], i) => `
+      <div class="card who"><span class="ico p">${ic(icon)}</span><div style="flex:1"><b>${name}</b><span>${esc(t.kas)} ${esc(t.ko)}</span><br><button class="btn small" data-tpl="${i}">Naudoti</button></div></div>`).join("")],
+
+    korteles: () => [bar("Pokalbių kortelės", "Prieš jautrų pokalbį su tėvais"), `
+      ${Object.entries(CARDS).map(([k, c]) => `<button class="tile wide" data-card="${k}"><span class="ico ${k === "liga" ? "c" : "p"}">${ic(c.icon)}</span><div>${c.title}<br><small>4 žingsniai · ko vengti</small></div></button>`).join("")}
+      <div class="card"><div class="q">Visų kortelių struktūra</div>
+        ${[["Pastebėjimas", "tik faktai"], ["Rūpestis", "kodėl tai svarbu vaikui"], ["Pasiūlymas", "ką siūlome daryti"], ["Susitarimas", "kas ką darys ir kada vėl kalbėsimės"]].map(([h, t], i) => `<div class="step"><span class="num">${i + 1}</span><div><b>${h}</b> – ${t}</div></div>`).join("")}
+      </div>
+      <div class="note" style="padding:0 4px">Kortelės taip pat atspausdintos mokytojų kambaryje.</div>`],
+
+    kortele: () => { const c = CARDS[S.card] || CARDS.raida;
+      return [bar(c.title, "Pokalbio kortelė"), `
+        <div class="card">${c.steps.map(([h, say, tip], i) => `
+          <div class="step"><span class="num">${i + 1}</span><div><b>${h}.</b> <span class="say">${esc(say)}</span>${tip ? `<div class="note">${esc(tip)}</div>` : ""}</div></div>`).join("")}
+        </div>
+        <div class="warn">${ic("alert")}<span><b>Ko vengti:</b> ${esc(c.avoid)}</span></div>`]; },
+
+    instrukcija: () => [bar("Instrukcija"), `
+      <div class="card"><div class="q">Kaip naudotis TILTU</div>
+        ${["Svarbią informaciją skelbkite tik per „Naujas pranešimas“ – keturiomis eilutėmis.", "Skiltyje „Kas perskaitė“ priminkite tik nepatvirtinusioms šeimoms.", "Į tėvų klausimus atsakykite per 2 darbo dienas – atsakymą matys visi.", "Gavę svarbią informaciją apie vaiką – tą pačią dieną „Perduok toliau“.", "Prieš jautrų pokalbį peržiūrėkite pokalbio kortelę."].map((t, i) => `<div class="step"><span class="num">${i + 1}</span><div>${t}</div></div>`).join("")}
+      </div>
+      <div class="warn">${ic("phone")}<span>Skubiais atvejais skambinkite. Sveikatos ir kitos jautrios informacijos svetainėje nerašykite.</span></div>`]
+  };
+
+  const TABS = {
+    tevai: [["home", "home", "Pradžia"], ["svarbu", "bell", "Svarbu"], ["diena", "sun", "Diena"], ["forumas", "chat", "Klausimai"], ["kreiptis", "pin", "Kontaktai"]],
+    ped: [["home", "home", "Pradžia"], ["naujas", "edit", "Rašyti"], ["busena", "checks", "Perskaitė"], ["klausimai", "chat", "Klausimai"], ["perduok", "forward", "Perduoti"]]
+  };
+
+  // ---------------- Atvaizdavimas ----------------
+  function render() {
+    const ped = S.role === "ped", set = ped ? PD : T;
+    if (!set[S.screen]) S.screen = "home";
+    const [b, v] = set[S.screen]();
+    $("#phone").classList.toggle("ped", ped);
+    $("#side").classList.toggle("ped-on", ped);
+    $("#bar").innerHTML = b; $("#view").innerHTML = v;
+    const cur = S.screen === "kortele" ? "korteles" : S.screen;
+    $("#tabbar").innerHTML = TABS[S.role].map(([s, i, l]) => {
+      const dot = (!ped && s === "svarbu" && unread()) || (ped && s === "klausimai" && unanswered()) || (ped && s === "perduok" && handoffsOpen());
+      return `<button data-go="${s}" class="${cur === s ? "on" : ""}">${ic(i)}${l}${dot ? '<span class="dot"></span>' : ""}</button>`;
+    }).join("");
+    document.querySelectorAll("[data-role]").forEach((x) => x.classList.toggle("on", x.dataset.role === S.role));
+    const w = WHY[(ped ? "ped:" : "tevai:") + S.screen] || WHY[(ped ? "ped" : "tevai") + ":home"];
+    $("#why").innerHTML = `<div class="k">Kokią problemą sprendžia</div><h2>${w[0]}</h2><p>${w[1]}</p>${w[2].map(([n, t]) => `<div class="stat">${n ? `<b>${n}</b>` : ""}<span>${t}</span></div>`).join("")}<div class="src">Duomenys: direktorės, 13 pedagogų ir 49 tėvų apklausos</div>`;
+    if (S.screen === "naujas" && ped) livePreview();
+  }
+  function livePreview() {
+    const upd = () => {
+      ["kas", "kada", "ko", "iki"].forEach((k) => (S.draft[k] = $("#d-" + k).value)); save();
+      const d = S.draft;
+      $("#pv").innerHTML = `<span class="pill">${ic("bell")}SVARBU</span>${msgLines({ kas: d.kas || "…", kada: d.kada, ko: d.ko || "…", iki: d.iki })}<button class="btn" disabled style="background:var(--t)">${ic("check")}Perskaičiau</button>`;
+    };
+    ["kas", "kada", "ko", "iki"].forEach((k) => $("#d-" + k).addEventListener("input", upd)); upd();
+  }
+
+  // ---------------- Veiksmai ----------------
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const ds = b.dataset;
+    if (ds.role) { S.role = ds.role; S.screen = "home"; save(); render(); return; }
+    if (ds.go) { if (ds.go === "forumas") S.faqOnly = false; go(ds.go); return; }
+    if (ds.read) { S.messages.find((x) => x.id === +ds.read).me = true; save(); render(); toast("Ačiū! Pedagogai mato, kad perskaitėte."); return; }
+    if (ds.faq !== undefined) { S.faqOnly = ds.faq === "1"; save(); render(); return; }
+    if ("ask" in ds) { const v = $("#newq").value.trim(); if (!v) { toast("Įrašykite klausimą"); return; }
+      S.forum.push({ id: S.nextId++, q: v, by: "Jūs · Ežiukų grupė", a: "", aBy: "", votes: 0, faq: false, voted: false }); S.faqOnly = false; save(); render(); toast("Paskelbta – atsakymas per 2 darbo dienas"); return; }
+    if (ds.vote) { const f = S.forum.find((x) => x.id === +ds.vote); f.voted = !f.voted; f.votes += f.voted ? 1 : -1; save(); render(); return; }
+    if ("book" in ds) { S.booked = `${$("#bwho").value} · ${$("#bwhen").value}`; save(); render(); toast("Užregistruota pokalbiui"); return; }
+    if ("survey" in ds) { const q1 = document.querySelector("input[name=q1]:checked"), q2 = document.querySelector("input[name=q2]:checked");
+      if (!q1 || !q2) { toast("Atsakykite į abu klausimus"); return; } S.survey = { q1: q1.value, q2: q2.value, q3: $("#q3").value }; save(); render(); return; }
+    if ("publish" in ds) { const d = S.draft; if (!d.kas.trim() || !d.ko.trim()) { toast("Užpildykite „Kas?“ ir „Ko prašome?“"); return; }
+      S.messages.push({ id: S.nextId++, kas: d.kas.trim(), kada: d.kada.trim(), ko: d.ko.trim(), iki: d.iki.trim(), date: "ką tik", read: 0, me: false });
+      S.draft = { kas: "", kada: "", ko: "", iki: "" }; go("busena"); toast("Paskelbta tėvams skiltyje „Svarbu“"); return; }
+    if (ds.remind) { toast(`Priminimas išsiųstas ${ds.remind} šeimoms`); return; }
+    if (ds.answer) { const id = +ds.answer, v = $("#ans-" + id).value.trim(); if (!v) { toast("Įrašykite atsakymą"); return; }
+      const f = S.forum.find((x) => x.id === id); f.a = v; f.aBy = "Grupės mokytoja"; f.faq = $("#faq-" + id).checked; save(); render(); toast("Atsakymas matomas visiems grupės tėvams"); return; }
+    if ("handoff" in ds) { const about = $("#h-about").value.trim(); const to = [...document.querySelectorAll(".h-to:checked")].map((x) => x.value);
+      if (!about || !to.length) { toast("Įrašykite, apie ką, ir pažymėkite, kas turi žinoti"); return; }
+      S.handoffs.push({ id: S.nextId++, group: $("#h-group").value, about, to, seen: [], date: "ką tik" }); save(); render(); toast(`Perduota: ${to.length} darbuotoj${to.length === 1 ? "ui" : "ams"}`); return; }
+    if (ds.seen) { const [id, w] = ds.seen.split("|"); const h = S.handoffs.find((x) => x.id === +id); if (!h.seen.includes(w)) h.seen.push(w); save(); render(); return; }
+    if (ds.tpl) { S.draft = Object.assign({}, TEMPLATES[+ds.tpl][2]); go("naujas"); toast("Pavyzdys įkeltas – pakoreguokite"); return; }
+    if (ds.card) { go("kortele", { card: ds.card }); return; }
+  });
+  $("#reset").addEventListener("click", () => { S = seed(); save(); render(); toast("Demonstracija atstatyta"); });
+
+  // ---------------- QR ----------------
+  const isLocal = !location.protocol.startsWith("http") || /^(localhost|127\.|\[::1\])/.test(location.hostname);
+  let qrUrl = "";
+  try { qrUrl = localStorage.getItem("tiltas-qr-url") || ""; } catch (e) {}
+  if (!qrUrl) qrUrl = isLocal ? PUBLIC_URL : location.origin + location.pathname.replace(/index\.html$/, "");
+  function qrSvg(text) { qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"]; const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 1, scalable: true }); }
+  function drawQr() {
+    const u = qrUrl.trim();
+    $("#qrSmall").innerHTML = u ? qrSvg(u) : ""; $("#qrBig").innerHTML = u ? qrSvg(u) : ""; $("#qrBigUrl").textContent = u;
+    const local = !u || /^(file:|https?:\/\/(localhost|127\.|\[::1\]))/i.test(u);
+    const h = $("#qrHint"); h.className = "hint" + (local ? " bad" : "");
+    h.textContent = !u ? "Įrašykite svetainės adresą." : local ? "Šis adresas veikia tik šiame kompiuteryje." : "QR veda į šį adresą.";
+  }
+  $("#qrUrl").value = qrUrl;
+  $("#qrUrl").addEventListener("input", (e) => { qrUrl = e.target.value; try { localStorage.setItem("tiltas-qr-url", qrUrl); } catch (err) {} drawQr(); });
+  $("#qrPoster").addEventListener("click", () => $("#overlay").classList.add("on"));
+  $("#closePoster").addEventListener("click", () => $("#overlay").classList.remove("on"));
+  $("#overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") $("#overlay").classList.remove("on"); });
+  $("#doPrint").addEventListener("click", () => window.print());
+  drawQr();
+  render();
+})();
+</script>
+</body>
+</html>
