@@ -155,6 +155,13 @@
   .opts input { display: none; }
   .sectiontitle { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 800; margin: 6px 2px 0; }
   .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .bar .helpbtn { margin-left: auto; background: rgba(255,255,255,.16); border: 0; color: #fff; border-radius: 10px; height: 34px; padding: 0 10px; display: flex; gap: 5px; align-items: center; font-size: 12.5px; font-weight: 800; }
+  .bar .helpbtn svg { width: 18px; height: 18px; }
+  .memo { display: flex; gap: 12px; align-items: flex-start; }
+  .memo b { display: block; font-weight: 800; margin-bottom: 2px; }
+  .memo span { color: #4a5763; font-weight: 600; font-size: 13.5px; }
+  .memo .ico { width: 36px; height: 36px; border-radius: 11px; }
+  .memo .ico svg { width: 19px; height: 19px; }
 
   .tabbar { flex: none; display: flex; justify-content: space-around; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 8px 6px 14px; }
   .tabbar button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; color: #98a2ab; padding: 4px 6px; min-width: 58px; position: relative; }
@@ -267,7 +274,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 (function () {
   "use strict";
-  const PUBLIC_URL = "https://tiltas-ariogala.netlify.app/";
+  const PUBLIC_URL = "https://zaltauskaitekarolina-hub.github.io/TILTAS/";
 
   // ---------------- Piktogramos ----------------
   const P = {
@@ -358,6 +365,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     "ped:sablonai": ["Paruošti pranešimai", "Redaguojami pavyzdžiai dažniausioms situacijoms – sutaupo laiko ir užtikrina vienodą struktūrą.", []],
     "ped:korteles": ["Pagalba jautriuose pokalbiuose", "Keturių žingsnių struktūra: pastebėjimas, rūpestis, pasiūlymas, susitarimas.", [["46 %", "pedagogų: sunkiausios – sudėtingos situacijos ir nesutarimai"], ["31 %", "pedagogų norėtų pagalbos kalbantis jautriomis temomis"]]],
     "ped:kortele": ["Pagalba jautriuose pokalbiuose", "Pavyzdžiai paimti iš apklausų: tėvai neigia raidos vertinimo poreikį, veda sergančius vaikus.", []],
+    "tevai:atmintine": ["Lengva išmokti naudotis", "Trumpa atmintinė paaiškina, kam skirtas kiekvienas mygtukas. Pridėta po bandymo, nes direktorė pažymėjo, kad svetainėje daug informacijos ir ja naudotis reikia išmokti.", [["82 %", "tėvų svarbiausia – paprastumas"]]],
+    "ped:atmintine": ["Lengva išmokti naudotis", "Trumpa atmintinė paaiškina, kam skirtas kiekvienas mygtukas ir kaip juo naudotis. Pridėta po bandymo, nes direktorė pažymėjo, kad svetainėje daug informacijos ir ja naudotis reikia išmokti.", []],
     "ped:instrukcija": ["Lengva naudoti be mokymų", "Direktorė: priemonę turi būti lengva naudoti be papildomo mokymo; tėvams svarbiausia – paprastumas (82 %).", []]
   };
 
@@ -373,13 +382,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   function bar(title, sub) {
     const ped = S.role === "ped";
-    if (S.screen === "home") return `<div class="row1"><span class="mini">${ic("bridge")}</span><span class="brand">TILTAS</span></div>
+    if (S.screen === "home") return `<div class="row1"><span class="mini">${ic("bridge")}</span><span class="brand">TILTAS</span><button class="helpbtn" data-go="atmintine">${ic("doc")}Atmintinė</button></div>
       <div class="sub">Ariogalos lopšelis-darželis · ${ped ? "pedagogams" : "Ežiukų grupė"}</div>
       <div class="hello">${ped ? "Laba diena, Rasa!" : "Labas, tėveliai!"}</div>`;
     const backTo = S.screen === "kortele" ? "korteles" : "home";
     return `<div class="row1"><button class="back" data-go="${backTo}" aria-label="Atgal">${ic("left")}</button><div><div class="ttl">${title}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div></div>`;
   }
   const msgLines = (m) => `<dl class="kv"><dt>Kas</dt><dd>${esc(m.kas)}</dd>${m.kada ? `<dt>Kada</dt><dd>${esc(m.kada)}</dd>` : ""}<dt>Ko prašome</dt><dd>${esc(m.ko)}</dd>${m.iki ? `<dt>Iki kada</dt><dd>${esc(m.iki)}</dd>` : ""}</dl>`;
+  const memo = (rows, foot) => rows.map(([icon, col, h, t]) => `
+      <div class="card memo"><span class="ico ${col}">${ic(icon)}</span><div><b>${h}</b><span>${t}</span></div></div>`).join("") +
+      `<div class="warn">${ic("phone")}<span>${foot}</span></div>`;
   const rule = () => `<div class="rule"><span>${ic("edit")}Rašome TILTE</span><span>${ic("talk")}Kalbamės gyvai</span><span>${ic("phone")}Skubiai skambiname</span></div>`;
 
   // ---------------- Tėvų ekranai ----------------
@@ -444,6 +456,19 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <select class="in" id="bwhen"><option>Pirmadienis, 16.30</option><option>Trečiadienis, 8.00</option><option>Ketvirtadienis, 17.00</option></select>
         <button class="btn" data-book>${ic("calendar")}Užsiregistruoti</button>
       </div>`}`],
+
+    atmintine: () => [bar("Atmintinė", "Kaip naudotis TILTU"), `
+      <div class="card"><div class="q">Instrukcija tėvams – 5 taisyklės</div>
+        ${["Svarbius pranešimus skaitykite skiltyje „Svarbu“ ir spauskite „Perskaičiau“.", "Klausimus ir pasiūlymus rašykite skiltyje „Klausimai“ – atsakymas per 2 darbo dienas.", "Asmeninius ar jautrius klausimus apie vaiką aptarkite gyvai – pokalbiui užsiregistruokite skiltyje „Kur kreiptis“.", "Skubiais atvejais, pvz., dėl vaiko sveikatos dienos metu, skambinkite – nerašykite.", "Sveikatos ir kitos jautrios informacijos svetainėje nerašykite."].map((t, i) => `<div class="step"><span class="num">${i + 1}</span><div>${t}</div></div>`).join("")}
+      </div>
+      <div class="sectiontitle">Kam skirtas kiekvienas mygtukas</div>` + memo([
+      ["bell", "c", "Svarbu", "Svarbūs darželio pranešimai: kas, kada, ko prašome, iki kada. Perskaitę spauskite „Perskaičiau“ – pedagogai matys, kad informaciją gavote."],
+      ["sun", "g", "Mūsų diena", "Grupės veiklos, nuotraukos ir priminimai. Nuotraukas mato tik jūsų grupės tėvai."],
+      ["chat", "t", "Klausimai", "Parašykite klausimą ar pasiūlymą ir spauskite „Paskelbti“ – atsakymas per 2 darbo dienas, jį matys visi grupės tėvai. „Pritariu“ – jei klausimas aktualus ir jums."],
+      ["pin", "p", "Kur kreiptis", "Kas už ką atsakingas darželyje. Čia taip pat galite užsiregistruoti pokalbiui."],
+      ["star", "a", "Jūsų nuomonė", "Trijų klausimų apklausa kartą per ketvirtį – padeda gerinti bendravimą."],
+      ["home", "t", "Apatinis meniu", "Greitas perėjimas tarp skilčių. Raudonas taškas ar skaičius reiškia, kad yra naujų pranešimų."]
+    ], "Rašome TILTE · kalbamės gyvai · skubiai skambiname. Sveikatos detalių svetainėje nerašykite.")],
 
     nuomone: () => [bar("Jūsų nuomonė", "Trumpa apklausa kartą per ketvirtį"), S.survey ? `
       <div class="card" style="text-align:center;padding:28px 18px"><span class="ico g" style="margin:0 auto 10px;width:56px;height:56px">${ic("heart")}</span><div class="q">Ačiū!</div><div class="note">Jūsų atsakymai padės tobulinti bendravimą su darželiu.</div></div>` : `
@@ -554,6 +579,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           <div class="step"><span class="num">${i + 1}</span><div><b>${h}.</b> <span class="say">${esc(say)}</span>${tip ? `<div class="note">${esc(tip)}</div>` : ""}</div></div>`).join("")}
         </div>
         <div class="warn">${ic("alert")}<span><b>Ko vengti:</b> ${esc(c.avoid)}</span></div>`]; },
+
+    atmintine: () => [bar("Atmintinė", "Kam skirtas kiekvienas mygtukas"), memo([
+      ["edit", "p", "Naujas pranešimas (Rašyti)", "Užpildykite keturias eilutes – apačioje matysite, kaip pranešimas atrodys tėvams. „Paskelbti tėvams“ jį išsiunčia, „Pasirinkti pavyzdį“ įkelia paruoštą tekstą."],
+      ["checks", "g", "Kas perskaitė", "Kiek šeimų patvirtino pranešimą. „Priminti“ siunčia priminimą tik nepatvirtinusioms šeimoms."],
+      ["chat", "t", "Tėvų klausimai", "Parašykite atsakymą ir spauskite „Atsakyti“ – jį matys visi grupės tėvai. Pažymėję varnelę, įtrauksite jį į „Dažniausius klausimus“."],
+      ["forward", "c", "Perduok toliau", "Kai tėvai praneša svarbią informaciją apie vaiką: trumpai parašykite, apie ką (be sveikatos detalių), pažymėkite darbuotojus ir spauskite „Perduoti“. Matysite, kas susipažino."],
+      ["doc", "a", "Žinučių pavyzdžiai", "Paruošti tekstai dažnoms situacijoms. „Naudoti“ įkelia pavyzdį į naują pranešimą."],
+      ["cards", "p", "Pokalbių kortelės", "Keturi žingsniai jautriam pokalbiui su tėvais ir ko vengti."],
+      ["help", "t", "Instrukcija", "Penkios pagrindinės TILTO naudojimo taisyklės."]
+    ], "Skaičius ant mygtuko rodo, kiek laukia neatliktų veiksmų. Skubiais atvejais skambinkite.")],
 
     instrukcija: () => [bar("Instrukcija"), `
       <div class="card"><div class="q">Kaip naudotis TILTU</div>
