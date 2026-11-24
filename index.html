@@ -157,6 +157,35 @@
   .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
   .bar .helpbtn { margin-left: auto; background: rgba(255,255,255,.16); border: 0; color: #fff; border-radius: 10px; height: 34px; padding: 0 10px; display: flex; gap: 5px; align-items: center; font-size: 12.5px; font-weight: 800; }
   .bar .helpbtn svg { width: 18px; height: 18px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; flex: none; }
+  .chip { border: 1.5px solid #dcd5ee; background: #fff; color: var(--p-ink); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 12.5px; }
+  .chip.on { background: var(--p); border-color: var(--p); color: #fff; }
+  .actimg svg { width: 100%; height: 110px; display: block; border-radius: 12px; margin-bottom: 10px; }
+  .card.cal { padding: 12px 12px 10px; flex: none; }
+  .calnav { border: 0; background: var(--t-soft); color: var(--t); width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; }
+  .ped .calnav { background: var(--p-soft); color: var(--p); }
+  .calnav svg { width: 18px; height: 18px; }
+  .cgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 10px; text-align: center; }
+  .cw { font-size: 11px; color: var(--muted); font-weight: 800; padding-bottom: 2px; }
+  .cd { position: relative; border: 0; background: none; border-radius: 10px; height: 36px; font-weight: 700; font-size: 13.5px; color: var(--ink); }
+  .cd.has { background: #f6f4ef; }
+  .cd.on { background: var(--t); color: #fff; }
+  .ped .cd.on { background: var(--p); }
+  .cd .evdot { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); width: 6px; height: 6px; border-radius: 50%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .ev { display: flex; gap: 12px; align-items: stretch; flex: none; }
+  .evbar { width: 5px; border-radius: 4px; flex: none; }
+  .sv { background: var(--a); } .isv { background: var(--g); } .ned { background: var(--c); } .sus { background: var(--t2); } .gim { background: #d36fb0; } .staff { background: #5b6672; } .msg { background: var(--p2); }
+  .lvl { font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 3px 10px; background: var(--t-soft); color: var(--t-ink); white-space: nowrap; }
+  .lvl.l3 { background: var(--g-soft); color: var(--g); } .lvl.l1 { background: var(--a-soft); color: #8a5c00; }
+  .steps3 { display: flex; gap: 4px; margin: 10px 0 6px; }
+  .steps3 i { flex: 1; height: 6px; border-radius: 4px; background: #edf0f2; }
+  .steps3 i.on { background: linear-gradient(90deg, var(--t2), var(--g)); }
+  .obs { margin: 6px 0; color: #3a4651; font-weight: 600; font-size: 14px; }
+  .homeidea { display: flex; gap: 8px; background: var(--g-soft); color: #22603f; border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 600; }
+  .homeidea svg { width: 16px; height: 16px; margin-top: 2px; color: var(--g); }
   .memo { display: flex; gap: 12px; align-items: flex-start; }
   .memo b { display: block; font-weight: 800; margin-bottom: 2px; }
   .memo span { color: #4a5763; font-weight: 600; font-size: 13.5px; }
@@ -304,6 +333,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     thumb: '<path d="M7 10v11H3V10zM7 10l4-7a2.5 2.5 0 0 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.4 7.5a2 2 0 0 1-2 1.7H7"/>',
     calendar: '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
     heart: '<path d="M12 20.5s-8.5-5-8.5-11A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9c0 6-8.5 11-8.5 11z"/>',
+    bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+    child: '<circle cx="12" cy="7" r="3.5"/><path d="M5.5 21c.6-4 3.2-6.5 6.5-6.5s5.9 2.5 6.5 6.5"/>',
+    right: '<path d="m9 5 7 7-7 7"/>',
     sick: '<circle cx="12" cy="12" r="9.5"/><path d="M8 15.5c1.2-1 2.5-1.5 4-1.5s2.8.5 4 1.5M9 9.5h.01M15 9.5h.01"/>',
     puzzle: '<path d="M10 3.5h4v3a1.5 1.5 0 1 0 3 0v-3h3.5V8h-3a1.5 1.5 0 1 0 0 3h3v9.5H17v-3a1.5 1.5 0 1 0-3 0v3H3.5V17h3a1.5 1.5 0 1 0 0-3h-3V3.5H10z"/>',
     lock: '<rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'
@@ -343,17 +375,46 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     ],
     booked: null, survey: null,
     draft: { kas: "", kada: "", ko: "", iki: "" },
-    faqOnly: false, nextId: 10
+    faqOnly: false, nextId: 100,
+    // --- Antrasis tobulinimo ciklas (po pristatymo) ---
+    child: { name: "Ugnė", age: "4 m.", period: "Rudens stebėjimas · lapkritis", seen: false, areas: [
+      { area: "Kalbinė raiška", icon: "chat", col: "t", level: 4, note: "Kalba 3–5 žodžių sakiniais, pasakoja, ką veikė ir ką jautė. Padedama atpasakoja trumpą pasaką.", home: "Vakare paprašykite papasakoti, ką veikė darželyje; skaitydami knygą paklauskite apie pagrindinius veikėjus." },
+      { area: "Fizinis aktyvumas", icon: "sun", col: "g", level: 5, note: "Šokinėja nuo vienos kojos ant kitos, lipa kopėtėlėmis, pieštuką ir žirkles laiko taisyklingai.", home: "Kieme pažaiskite kamuolio mėtymą į taikinį; leiskite pačiai užsisegti sagas ir užtrauktuką." },
+      { area: "Santykiai su suaugusiaisiais ir bendraamžiais", icon: "users", col: "a", level: 4, note: "Turi kelis nuolatinius žaidimų draugus, žaidžia poroje ir mažoje grupelėje. Padedama mokytojos palaukia savo eilės.", home: "Žaiskite stalo žaidimus pakaitomis: „dabar tavo, dabar mano eilė“." },
+      { area: "Matematinis mąstymas", icon: "puzzle", col: "p", level: 4, note: "Skaičiuoja daiktus iki 5 ir susieja kiekį su skaičiumi, supranta, ką reiškia „vienu daugiau“ ir „tiek pat“.", home: "Kartu skaičiuokite laiptelius ar šaukštus prie stalo: „ar užteks visiems?“." },
+      { area: "Meninė raiška", icon: "star", col: "c", level: 4, note: "Drąsiai išbando naujas priemones, piešia skirtingas linijas ir formas, pradeda vaizduoti objektus, piešinį papildo pasakojimu.", home: "Paklauskite, ką nupiešė, ir užrašykite jos pasakojimą po piešiniu." }] },
+    assess: [{ name: "Ugnė", done: true, seen: false }, { name: "Matas", done: true, seen: true }, { name: "Emilija", done: true, seen: true }, { name: "Jonas", done: false, seen: false }, { name: "Austėja", done: false, seen: false }],
+    activities: [
+      { id: 1, title: "Lapų spaudai", theme: "Rudenėlis", age: "3–5 m.", area: "Meninė raiška", time: "20 min.", materials: ["Rudens lapai", "Guašas", "Teptukai", "Popierius A4"], steps: ["Su vaikais surinkite įvairių formų lapų.", "Gyslotą lapo pusę nudažykite guašu.", "Prispauskite prie popieriaus ir atsargiai nuimkite.", "Aptarkite: kurio medžio lapas, kokios spalvos?"], author: "Rasa · Ežiukai", tried: 7, triedMe: false, photo: "leaves" },
+      { id: 2, title: "Meduolių puošimas draugui", theme: "Šventės", age: "4–6 m.", area: "Santykiai su suaugusiaisiais ir bendraamžiais", time: "30 min.", materials: ["Iškepti meduoliai", "Glajus", "Pabarstukai", "Servetėlės"], steps: ["Primenkite higienos taisykles.", "Kiekvienas papuošia meduolį sau ir draugui.", "Vaikai vaišina vieni kitus ir pasakoja, ką sugalvojo."], author: "Inga · Boružėlės", tried: 5, triedMe: false, photo: "cookies" },
+      { id: 3, title: "Kaladėlių bokštas porose", theme: "Žaidimai", age: "3–4 m.", area: "Matematinis mąstymas", time: "15 min.", materials: ["Medinės kaladėlės", "Laikmatis"], steps: ["Vaikai dirba poromis.", "Per 2 minutes stato kuo aukštesnį bokštą.", "Suskaičiuoja kaladėles ir palygina bokštus."], author: "Rasa · Ežiukai", tried: 4, triedMe: false, photo: "blocks" },
+      { id: 4, title: "Rudens spalvų maišymas", theme: "Rudenėlis", age: "4–6 m.", area: "Tyrinėjimas", time: "20 min.", materials: ["Geltonas, raudonas ir mėlynas guašas", "Paletės", "Popierius"], steps: ["Vaikai spėja, kokia spalva gausis.", "Paletėje sumaišo dvi spalvas.", "Gautomis spalvomis piešia rudens medį."], author: "Giedrė · Pelėdžiukai", tried: 3, triedMe: false, photo: "paint" }],
+    actFilter: "Visos", actOpen: null,
+    events: [
+      { id: 1, date: "2026-11-27", title: "Rudens šventė lauke", type: "sv", time: "10:00", note: "Apsirenkite pagal orą" },
+      { id: 2, date: "2026-12-02", title: "Metodinės grupės pasitarimas", type: "staff", time: "13:30", staff: true },
+      { id: 3, date: "2026-12-04", title: "Ugnės gimtadienis", type: "gim" },
+      { id: 4, date: "2026-12-09", title: "Išvyka į biblioteką", type: "isv", time: "9:30", note: "Reikalingas tėvų sutikimas" },
+      { id: 5, date: "2026-12-11", title: "Grupės tėvų susirinkimas", type: "sus", time: "17:00" },
+      { id: 6, date: "2026-12-18", title: "Kalėdinis rytmetis", type: "sv", time: "10:00" },
+      { id: 7, date: "2026-12-24", title: "Darželis dirba iki 15 val.", type: "ned" },
+      { id: 8, date: "2026-12-25", title: "Nedarbo diena – Kalėdos", type: "ned" }],
+    calYear: 2026, calMonth: 10, calDay: null
   });
   let S;
   try { S = JSON.parse(localStorage.getItem("tiltas-demo-v2")) || seed(); } catch (e) { S = seed(); }
+  { const base = seed(); for (const k in base) if (S[k] === undefined) S[k] = base[k]; if (S.nextId < 100) S.nextId = 100; }
   const save = () => { try { localStorage.setItem("tiltas-demo-v2", JSON.stringify(S)); } catch (e) {} };
 
   // ---------------- Kokią problemą sprendžia ----------------
   const WHY = {
     "tevai:home": ["Viena vieta vietoje šešių kanalų", "Pedagogai su tėvais bendrauja šešiais būdais, o direktorė viena iš sunkumų priežasčių nurodė per daug informavimo kanalų.", [["54 %", "tėvų norėtų visą svarbią informaciją matyti vienoje vietoje"], ["41 %", "tėvų: bendradarbiauti labiausiai padėtų vienas pagrindinis kanalas"]]],
     "tevai:svarbu": ["Vienodai suprantama ir patvirtinta", "Kiekvienas svarbus pranešimas rašomas tomis pačiomis eilutėmis, o tėvai paspaudžia „Perskaičiau“.", [["46 %", "pedagogų: tėvai skirtingai supranta žinutę"], ["46 %", "pedagogų: trūksta tėvų atsakymo ar patvirtinimo"]]],
-    "tevai:diena": ["Kasdienybė ir priminimai vienoje vietoje", "Pakeičia grupių „Facebook“ grupes. Nuotraukos matomos tik grupės tėvams ir skelbiamos tik gavus sutikimą.", [["48 %", "tėvų pageidauja priminimų apie renginius"], ["59 %", "tėvų dabar informaciją gauna socialiniuose tinkluose"]]],
+    "tevai:diena": ["Kalendorius ir kasdienybė vienoje vietoje", "Svarbios datos – išvykos, šventės, nedarbo dienos, gimtadieniai – viename kalendoriuje su priminimu dieną prieš. Pakeičia grupių „Facebook“ grupes; nuotraukos – tik grupės tėvams ir tik gavus sutikimą.", [["48 %", "tėvų pageidauja priminimų apie renginius"], ["≈70 %", "tėvų bent kartais informaciją sužino per vėlai"]]],
+    "tevai:vaikas": ["Tėvai – vaiko pasiekimų vertinimo dalyviai", "Skiltį pasiūlė direktorė po pristatymo. Sritys ir žingsniai – pagal Ikimokyklinio amžiaus vaikų ugdymosi pasiekimų aprašą (2024), kuris pats numato padėti tėvams stebėti vaiko pažangą. Strateginiame plane silpnybė – nepakankamas tėvų dalyvavimas vertinant vaiko pasiekimus.", [["", "Prie kiekvieno pastebėjimo – idėja, ką daryti namuose (Epstein: mokymasis namuose)"], ["", "Realioje sistemoje – su prisijungimu: tėvai mato tik savo vaiką"]]],
+    "ped:vertinimas": ["Vertinimas vienoje vietoje", "Pedagogė įrašo stebėjimą faktais ir mato, kurie tėvai su juo susipažino. Direktorės pasiūlymas – žingsnis link vienos sistemos vietoje el. dienyno.", [["", "Ar galima visiškai atsisakyti el. dienyno, reikėtų įvertinti kartu su įstaiga"]]],
+    "ped:veiklos": ["Mažiau laiko planavimui", "Pedagogės dalijasi pasiteisinusiomis veiklomis su priemonėmis ir eiga, o pravestą veiklą vienu paspaudimu parodo tėvams. Remiasi įstaigos stiprybe – metodine grupe ir kolegialiu grįžtamuoju ryšiu.", [["", "Strateginio plano silpnybė – per didelis mokytojų administracinis krūvis"]]],
+    "ped:kalendorius": ["Viena data – visiems", "Pedagogė įveda datą vieną kartą: ją mato tėvai ir kolegos, o tėvai gauna priminimą dieną prieš. Darbuotojų įvykius mato tik darbuotojai.", [["48 %", "tėvų pageidauja priminimų apie renginius"]]],
     "tevai:forumas": ["Tėvų balsas ir mažiau pakartotinių klausimų", "Atsakymą mato visi grupės tėvai, o dažniausi klausimai surenkami vienoje vietoje.", [["31 %", "pedagogų daugiausia laiko sugaišta kartodami tą pačią informaciją"]]],
     "tevai:kreiptis": ["Aišku, į ką kreiptis", "Direktorė nurodė, kad sunkiausi yra individualūs pokalbiai apie vaiką ir sudėtingos situacijos.", [["3–5", "kartus per mėnesį direktorei tenka aiškintis nesusipratimus"]]],
     "tevai:nuomone": ["Grįžtamasis ryšys", "Direktorės nuomone, viena iš sunkumų priežasčių – nėra grįžtamojo ryšio būdo. Trijų klausimų apklausa kartą per ketvirtį.", []],
@@ -392,6 +453,43 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   const memo = (rows, foot) => rows.map(([icon, col, h, t]) => `
       <div class="card memo"><span class="ico ${col}">${ic(icon)}</span><div><b>${h}</b><span>${t}</span></div></div>`).join("") +
       `<div class="warn">${ic("phone")}<span>${foot}</span></div>`;
+  // --- Kalendorius ---
+  const LT_M = ["Sausis", "Vasaris", "Kovas", "Balandis", "Gegužė", "Birželis", "Liepa", "Rugpjūtis", "Rugsėjis", "Spalis", "Lapkritis", "Gruodis"];
+  const LT_MG = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"];
+  const ETYPES = { sv: "Šventė", isv: "Išvyka", ned: "Nedarbo diena", sus: "Susirinkimas", gim: "Gimtadienis", msg: "Iš pranešimo", staff: "Tik darbuotojams" };
+  const dLabel = (k) => `${LT_MG[+k.slice(5, 7) - 1]} ${+k.slice(8)} d.`;
+  const ym = () => `${S.calYear}-${String(S.calMonth + 1).padStart(2, "0")}`;
+  function calendar(staff) {
+    const y = S.calYear, m = S.calMonth, start = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+    const list = S.events.filter((e) => staff || !e.staff).sort((a, b) => a.date.localeCompare(b.date));
+    let cells = ""; for (let i = 0; i < start; i++) cells += "<span></span>";
+    for (let d = 1; d <= days; d++) {
+      const k = `${ym()}-${String(d).padStart(2, "0")}`, de = list.filter((e) => e.date === k);
+      cells += `<button class="cd ${de.length ? "has" : ""} ${S.calDay === k ? "on" : ""}" data-day="${k}">${d}${de.length ? `<i class="evdot ${de[0].type}"></i>` : ""}</button>`;
+    }
+    const shown = S.calDay ? list.filter((e) => e.date === S.calDay) : list.filter((e) => e.date.startsWith(ym()));
+    const types = staff ? ["sv", "isv", "ned", "sus", "gim", "staff"] : ["sv", "isv", "ned", "sus", "gim"];
+    return `<div class="card cal">
+        <div class="row"><button class="calnav" data-cal="-1" aria-label="Ankstesnis mėnuo">${ic("left")}</button><b>${LT_M[m]} ${y}</b><button class="calnav" data-cal="1" aria-label="Kitas mėnuo">${ic("right")}</button></div>
+        <div class="cgrid">${["P", "A", "T", "K", "Pn", "Š", "S"].map((x) => `<span class="cw">${x}</span>`).join("")}${cells}</div>
+        <div class="legend">${types.map((t) => `<span><i class="${t}"></i>${ETYPES[t]}</span>`).join("")}</div>
+      </div>
+      <div class="sectiontitle">${S.calDay ? dLabel(S.calDay) : "Šį mėnesį"}</div>
+      ${shown.length ? shown.map((e) => `<div class="card ev"><span class="evbar ${e.type}"></span><div style="flex:1">
+        <div class="row" style="align-items:flex-start"><b>${esc(e.title)}</b><span class="meta" style="margin:0;white-space:nowrap">${dLabel(e.date)}${e.time ? ", " + esc(e.time) : ""}</span></div>
+        ${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}
+        <div class="note" style="margin-top:4px">${ETYPES[e.type] || ""}${staff || e.type === "ned" ? "" : " · priminsime dieną prieš"}</div>
+        ${staff ? "" : `<button class="btn small ghost" style="margin-top:8px;white-space:nowrap" data-ics="${e.id}">${ic("calendar")}Į telefono kalendorių</button>`}
+      </div></div>`).join("") : `<div class="note" style="padding:0 4px">Įvykių nėra.</div>`}`;
+  }
+  // Ikimokyklinio amžiaus vaikų ugdymosi pasiekimų aprašas (ŠMSM, 2024): 18 sričių, 6 žingsniai (4–6 – 3–6 m. vaikams)
+  const AREAS18 = ["Kasdienio gyvenimo įgūdžiai", "Fizinis aktyvumas", "Emocijų suvokimas ir raiška", "Savireguliacija ir savikontrolė", "Savivoka ir savigarba", "Santykiai su suaugusiaisiais ir bendraamžiais", "Aplinkos pažinimas", "Matematinis mąstymas", "Skaitmeninis sumanumas", "Kalbų supratimas", "Kalbinė raiška", "Estetinis suvokimas", "Meninė raiška", "Kūrybiškumas", "Tyrinėjimas", "Problemų sprendimas", "Gebėjimas žaisti", "Mokėjimas mokytis"];
+  const STEPS = ["1-asis", "2-asis", "3-iasis", "4-asis", "5-asis", "6-asis"];
+  function msgDate(t) {
+    const m = (t || "").toLowerCase().match(/(sausio|vasario|kovo|balandžio|gegužės|birželio|liepos|rugpjūčio|rugsėjo|spalio|lapkričio|gruodžio)\s+(\d{1,2})/);
+    if (!m) return null; const mi = LT_MG.indexOf(m[1]);
+    return `${mi < 10 ? 2027 : 2026}-${String(mi + 1).padStart(2, "0")}-${String(+m[2]).padStart(2, "0")}`;
+  }
   const rule = () => `<div class="rule"><span>${ic("edit")}Rašome TILTE</span><span>${ic("talk")}Kalbamės gyvai</span><span>${ic("phone")}Skubiai skambiname</span></div>`;
 
   // ---------------- Tėvų ekranai ----------------
@@ -400,10 +498,11 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       ${rule()}
       <div class="grid">
         <button class="tile" data-go="svarbu"><span class="ico c">${ic("bell")}</span>Svarbu<small>Pranešimai su patvirtinimu</small>${unread() ? `<span class="badge">${unread()}</span>` : ""}</button>
-        <button class="tile" data-go="diena"><span class="ico g">${ic("sun")}</span>Mūsų diena<small>Veiklos, nuotraukos, priminimai</small></button>
+        <button class="tile" data-go="diena"><span class="ico g">${ic("sun")}</span>Mūsų diena<small>Kalendorius, veiklos, nuotraukos</small></button>
         <button class="tile" data-go="forumas"><span class="ico t">${ic("chat")}</span>Klausimai<small>Klauskite ir siūlykite</small></button>
         <button class="tile" data-go="kreiptis"><span class="ico p">${ic("pin")}</span>Kur kreiptis<small>Kas už ką atsakingas</small></button>
-        <button class="tile wide" data-go="nuomone"><span class="ico a">${ic("star")}</span><div>Jūsų nuomonė<br><small>3 klausimai, 1 minutė</small></div></button>
+        <button class="tile" data-go="vaikas"><span class="ico c">${ic("child")}</span>Mano vaikas<small>Pasiekimai ir pastebėjimai</small>${S.child.seen ? "" : `<span class="badge">1</span>`}</button>
+        <button class="tile" data-go="nuomone"><span class="ico a">${ic("star")}</span>Jūsų nuomonė<small>3 klausimai, 1 minutė</small></button>
       </div>
       <div class="remind"><span class="ico">${ic("calendar")}</span><div><b>Rytoj – rudens šventė lauke</b><div class="note">Apsirenkite pagal orą · 10:00</div></div></div>`],
 
@@ -417,6 +516,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
     diena: () => [bar("Mūsų diena", "Ežiukų grupė"), `
       <div class="remind"><span class="ico">${ic("calendar")}</span><div><b>Priminimas: rytoj rudens šventė</b><div class="note">Penktadienį 10:00 lauke – apsirenkite pagal orą</div></div></div>
+      ${calendar(false)}
+      <div class="sectiontitle">Grupės veiklos</div>
       ${S.posts.map((p) => `
       <div class="card post">
         <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
@@ -457,13 +558,26 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <button class="btn" data-book>${ic("calendar")}Užsiregistruoti</button>
       </div>`}`],
 
+    vaikas: () => { const c = S.child; return [bar("Mano vaikas", `${c.name}, ${c.age} · Ežiukų grupė`), `
+      <div class="card"><span class="pill ${c.seen ? "ok" : ""}">${c.seen ? ic("check") + "SUSIPAŽINOTE" : ic("star") + "NAUJAS STEBĖJIMAS"}</span>
+        <div class="q">${esc(c.period)}</div><div class="note">Stebėtos ${c.areas.length} iš 18 pasiekimų sričių pagal Ikimokyklinio amžiaus vaikų ugdymosi pasiekimų aprašą. Žingsniai rodo vaiko ūgtį (3–6 m. vaikams – 4–6 žingsniai); kiekvienas vaikas auga savo tempu.</div></div>
+      ${c.areas.map((a) => `<div class="card">
+        <div class="row" style="align-items:flex-start"><div style="display:flex;gap:10px;align-items:center"><span class="ico ${a.col}" style="width:34px;height:34px">${ic(a.icon)}</span><b>${esc(a.area)}</b></div><span class="lvl">${STEPS[a.level - 1]} žingsnis</span></div>
+        <div class="steps3">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= a.level ? "on" : ""}"></i>`).join("")}</div>
+        <p class="obs">${esc(a.note)}</p>
+        <div class="homeidea">${ic("heart")}<span><b>Namuose:</b> ${esc(a.home)}</span></div></div>`).join("")}
+      ${c.seen ? "" : `<button class="btn" data-childseen>${ic("check")}Susipažinau</button>`}
+      <button class="btn ghost" data-go="kreiptis">${ic("calendar")}Aptarti su pedagoge</button>
+      <div class="note" style="padding:0 4px">Šį puslapį mato tik vaiko tėvai. Realioje sistemoje – su prisijungimu.</div>`]; },
+
     atmintine: () => [bar("Atmintinė", "Kaip naudotis TILTU"), `
       <div class="card"><div class="q">Instrukcija tėvams – 5 taisyklės</div>
         ${["Svarbius pranešimus skaitykite skiltyje „Svarbu“ ir spauskite „Perskaičiau“.", "Klausimus ir pasiūlymus rašykite skiltyje „Klausimai“ – atsakymas per 2 darbo dienas.", "Asmeninius ar jautrius klausimus apie vaiką aptarkite gyvai – pokalbiui užsiregistruokite skiltyje „Kur kreiptis“.", "Skubiais atvejais, pvz., dėl vaiko sveikatos dienos metu, skambinkite – nerašykite.", "Sveikatos ir kitos jautrios informacijos svetainėje nerašykite."].map((t, i) => `<div class="step"><span class="num">${i + 1}</span><div>${t}</div></div>`).join("")}
       </div>
       <div class="sectiontitle">Kam skirtas kiekvienas mygtukas</div>` + memo([
       ["bell", "c", "Svarbu", "Svarbūs darželio pranešimai: kas, kada, ko prašome, iki kada. Perskaitę spauskite „Perskaičiau“ – pedagogai matys, kad informaciją gavote."],
-      ["sun", "g", "Mūsų diena", "Grupės veiklos, nuotraukos ir priminimai. Nuotraukas mato tik jūsų grupės tėvai."],
+      ["sun", "g", "Mūsų diena", "Kalendorius su svarbiomis datomis (priminsime dieną prieš, „Į telefoną“ įrašo datą į jūsų kalendorių), grupės veiklos ir nuotraukos. Nuotraukas mato tik jūsų grupės tėvai."],
+      ["child", "c", "Mano vaikas", "Pedagogės pastebėjimai apie jūsų vaiko pasiekimus ir idėjos, ką daryti namuose. Perskaitę spauskite „Susipažinau“, norėdami aptarti – „Aptarti su pedagoge“."],
       ["chat", "t", "Klausimai", "Parašykite klausimą ar pasiūlymą ir spauskite „Paskelbti“ – atsakymas per 2 darbo dienas, jį matys visi grupės tėvai. „Pritariu“ – jei klausimas aktualus ir jums."],
       ["pin", "p", "Kur kreiptis", "Kas už ką atsakingas darželyje. Čia taip pat galite užsiregistruoti pokalbiui."],
       ["star", "a", "Jūsų nuomonė", "Trijų klausimų apklausa kartą per ketvirtį – padeda gerinti bendravimą."],
@@ -512,6 +626,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <button class="tile" data-go="perduok"><span class="ico c">${ic("forward")}</span>Perduok toliau<small>Info apie vaiką</small>${handoffsOpen() ? `<span class="badge">${handoffsOpen()}</span>` : ""}</button>
         <button class="tile" data-go="sablonai"><span class="ico a">${ic("doc")}</span>Žinučių pavyzdžiai<small>Paruošti tekstai</small></button>
         <button class="tile" data-go="korteles"><span class="ico p">${ic("cards")}</span>Pokalbių kortelės<small>Jautrūs pokalbiai</small></button>
+        <button class="tile" data-go="vertinimas"><span class="ico g">${ic("child")}</span>Pasiekimai<small>Vaikų stebėjimai tėvams</small>${S.assess.filter((k) => !k.done).length ? `<span class="badge">${S.assess.filter((k) => !k.done).length}</span>` : ""}</button>
+        <button class="tile" data-go="veiklos"><span class="ico a">${ic("bulb")}</span>Veiklų bankas<small>Kolegių pasiteisinusios idėjos</small></button>
+        <button class="tile wide" data-go="kalendorius"><span class="ico t">${ic("calendar")}</span><div>Kalendorius<br><small>Svarbios datos tėvams ir kolegoms</small></div></button>
         <button class="tile wide" data-go="instrukcija"><span class="ico t">${ic("help")}</span><div>Instrukcija<br><small>Kaip naudotis TILTU – 5 taisyklės</small></div></button>
       </div>`],
 
@@ -580,6 +697,57 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         </div>
         <div class="warn">${ic("alert")}<span><b>Ko vengti:</b> ${esc(c.avoid)}</span></div>`]; },
 
+    vertinimas: () => [bar("Pasiekimų vertinimas", "Ežiukų grupė · rudens stebėjimas"), `
+      <div class="card"><div class="q">Grupės suvestinė</div>
+        ${S.assess.map((k) => `<div class="row" style="margin-top:8px"><span>${esc(k.name)}</span>${!k.done ? `<span class="pill wait" style="margin:0">NEĮVERTINTA</span>` : k.seen ? `<span class="pill ok" style="margin:0">${ic("check")}TĖVAI SUSIPAŽINO</span>` : `<span class="pill" style="margin:0">PASKELBTA TĖVAMS</span>`}</div>`).join("")}
+      </div>
+      <div class="card"><div class="q">Naujas stebėjimas</div>
+        <label class="f" for="v-child">Vaikas</label><select class="in" id="v-child">${S.assess.map((k) => `<option>${esc(k.name)}</option>`).join("")}</select>
+        <label class="f" for="v-area">Pasiekimų sritis</label><select class="in" id="v-area">${AREAS18.map((a) => `<option>${a}</option>`).join("")}</select>
+        <div class="f" style="font-weight:800;font-size:13px;margin-top:10px">Pasiekimų žingsnis</div>
+        <div class="opts">${STEPS.map((l, i) => `<label><input type="radio" name="vl" value="${i + 1}">${i + 1}</label>`).join("")}</div>
+        <label class="f" for="v-note">Pastebėjimas (tik faktai)</label><textarea class="in" id="v-note" placeholder="Pvz.: Skaičiuoja iki 5, atpažįsta pagrindines spalvas"></textarea>
+        <label class="f" for="v-home">Ką tėvai galėtų daryti namuose</label><input class="in" id="v-home" placeholder="Pvz.: Kartu skaičiuokite laiptelius">
+        <button class="btn" data-assess>${ic("send")}Paskelbti tėvams</button>
+      </div>
+      <button class="btn ghost" data-card="raida">${ic("cards")}Prieš pokalbį – kortelė „Vaiko raida“</button>
+      <div class="note" style="padding:0 4px">Sritys ir žingsniai – pagal Ikimokyklinio amžiaus vaikų ugdymosi pasiekimų aprašą (ŠMSM, 2024): 18 sričių, 6 žingsniai.</div>`],
+
+    veiklos: () => { const themes = ["Visos", ...new Set(S.activities.map((a) => a.theme))];
+      const list = S.activities.filter((a) => S.actFilter === "Visos" || a.theme === S.actFilter).slice().sort((a, b) => b.tried - a.tried);
+      return [bar("Veiklų bankas", "Pasiteisinusios kolegių veiklos"), `
+      <div class="chips">${themes.map((t) => `<button class="chip ${S.actFilter === t ? "on" : ""}" data-actf="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+      ${list.map((a) => `<div class="card">
+        <div class="actimg">${art(a.photo)}</div>
+        <div class="row" style="align-items:flex-start"><b>${esc(a.title)}</b><span class="meta" style="margin:0">${esc(a.time)}</span></div>
+        <div class="meta" style="margin-top:2px">${esc(a.age)} · ${esc(a.area)} · ${esc(a.author)}</div>
+        ${S.actOpen === a.id ? `<div class="sectiontitle" style="margin-top:10px">Priemonės</div><div class="note" style="font-size:13.5px">${a.materials.map(esc).join(" · ")}</div>
+          <div class="sectiontitle" style="margin-top:8px">Eiga</div>${a.steps.map((s, i) => `<div class="step"><span class="num">${i + 1}</span><div>${esc(s)}</div></div>`).join("")}` : ""}
+        <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap;justify-content:flex-start">
+          <button class="btn small ghost" style="margin:0" data-actopen="${a.id}">${S.actOpen === a.id ? "Suskleisti" : "Plačiau"}</button>
+          <button class="btn small ghost" style="margin:0" data-tried="${a.id}">${ic("thumb")}${a.triedMe ? "Pasiteisino" : "Išbandžiau"} · ${a.tried}</button>
+          <button class="btn small" style="margin:0" data-share="${a.id}">${ic("send")}Parodyti tėvams</button>
+        </div></div>`).join("")}
+      <div class="card"><div class="q">Įkelti savo veiklą</div>
+        <label class="f" for="a-title">Pavadinimas</label><input class="in" id="a-title" placeholder="Pvz.: Sniego pėdsakai">
+        <label class="f" for="a-theme">Tema</label><input class="in" id="a-theme" placeholder="Pvz.: Žiema">
+        <label class="f" for="a-mat">Priemonės (per kablelį)</label><input class="in" id="a-mat" placeholder="Pvz.: Balti dažai, kempinės, tamsus popierius">
+        <label class="f" for="a-steps">Eiga (kiekvienas žingsnis – naujoje eilutėje)</label><textarea class="in" id="a-steps"></textarea>
+        <div class="warn">${ic("lock")}<span>Nuotraukoje rodykite priemones ar darbelius, ne vaikų veidus.</span></div>
+        <button class="btn" data-addact>${ic("send")}Įkelti į banką</button>
+      </div>`]; },
+
+    kalendorius: () => [bar("Kalendorius", "Ežiukų grupė ir darželis"), `
+      ${calendar(true)}
+      <div class="card"><div class="q">Pridėti įvykį</div>
+        <label class="f" for="e-title">Pavadinimas</label><input class="in" id="e-title" placeholder="Pvz.: Išvyka į ūkį">
+        <label class="f" for="e-date">Data</label><input class="in" id="e-date" type="date" value="${ym()}-15">
+        <label class="f" for="e-time">Laikas <span class="note">(nebūtina)</span></label><input class="in" id="e-time" placeholder="Pvz.: 10:00">
+        <label class="f" for="e-type">Tipas</label><select class="in" id="e-type">${Object.entries(ETYPES).filter(([k]) => k !== "msg").map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+        <button class="btn" data-addev>${ic("calendar")}Pridėti į kalendorių</button>
+      </div>
+      <div class="note" style="padding:0 4px">Įvykius, pažymėtus „Tik darbuotojams“, tėvai nemato. Jei pranešime „Svarbu“ nurodote datą („Kada?“), ji pati atsiranda kalendoriuje.</div>`],
+
     atmintine: () => [bar("Atmintinė", "Kam skirtas kiekvienas mygtukas"), memo([
       ["edit", "p", "Naujas pranešimas (Rašyti)", "Užpildykite keturias eilutes – apačioje matysite, kaip pranešimas atrodys tėvams. „Paskelbti tėvams“ jį išsiunčia, „Pasirinkti pavyzdį“ įkelia paruoštą tekstą."],
       ["checks", "g", "Kas perskaitė", "Kiek šeimų patvirtino pranešimą. „Priminti“ siunčia priminimą tik nepatvirtinusioms šeimoms."],
@@ -587,6 +755,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       ["forward", "c", "Perduok toliau", "Kai tėvai praneša svarbią informaciją apie vaiką: trumpai parašykite, apie ką (be sveikatos detalių), pažymėkite darbuotojus ir spauskite „Perduoti“. Matysite, kas susipažino."],
       ["doc", "a", "Žinučių pavyzdžiai", "Paruošti tekstai dažnoms situacijoms. „Naudoti“ įkelia pavyzdį į naują pranešimą."],
       ["cards", "p", "Pokalbių kortelės", "Keturi žingsniai jautriam pokalbiui su tėvais ir ko vengti."],
+      ["child", "g", "Pasiekimai", "Pasirinkite vaiką ir pasiekimų sritį (18 sričių pagal pasiekimų aprašą), pažymėkite žingsnį (1–6), įrašykite pastebėjimą (tik faktus) ir idėją namams, spauskite „Paskelbti tėvams“. Suvestinėje matysite, kurie tėvai susipažino."],
+      ["bulb", "a", "Veiklų bankas", "Kolegių pasiteisinusios veiklos su priemonėmis ir eiga. „Išbandžiau“ – pažymėkite, kad veikla pasiteisino, „Parodyti tėvams“ – veikla atsiras tėvų skiltyje „Mūsų diena“. Savo veiklą įkelkite formoje apačioje."],
+      ["calendar", "t", "Kalendorius", "Įveskite datą vieną kartą – ją matys tėvai ir kolegos, tėvai gaus priminimą dieną prieš. „Tik darbuotojams“ įvykių tėvai nemato."],
       ["help", "t", "Instrukcija", "Penkios pagrindinės TILTO naudojimo taisyklės."]
     ], "Skaičius ant mygtuko rodo, kiek laukia neatliktų veiksmų. Skubiais atvejais skambinkite.")],
 
@@ -645,7 +816,34 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       if (!q1 || !q2) { toast("Atsakykite į abu klausimus"); return; } S.survey = { q1: q1.value, q2: q2.value, q3: $("#q3").value }; save(); render(); return; }
     if ("publish" in ds) { const d = S.draft; if (!d.kas.trim() || !d.ko.trim()) { toast("Užpildykite „Kas?“ ir „Ko prašome?“"); return; }
       S.messages.push({ id: S.nextId++, kas: d.kas.trim(), kada: d.kada.trim(), ko: d.ko.trim(), iki: d.iki.trim(), date: "ką tik", read: 0, me: false });
-      S.draft = { kas: "", kada: "", ko: "", iki: "" }; go("busena"); toast("Paskelbta tėvams skiltyje „Svarbu“"); return; }
+      const md = msgDate(d.kada); if (md) S.events.push({ id: S.nextId++, date: md, title: d.kas.trim(), type: "msg", note: d.ko.trim() });
+      S.draft = { kas: "", kada: "", ko: "", iki: "" }; go("busena"); toast(md ? "Paskelbta tėvams ir įrašyta į kalendorių" : "Paskelbta tėvams skiltyje „Svarbu“"); return; }
+    if (ds.day) { S.calDay = S.calDay === ds.day ? null : ds.day; save(); render(); return; }
+    if (ds.cal) { S.calMonth += +ds.cal; if (S.calMonth > 11) { S.calMonth = 0; S.calYear++; } if (S.calMonth < 0) { S.calMonth = 11; S.calYear--; } S.calDay = null; save(); render(); return; }
+    if (ds.ics) { toast("Data įrašyta į telefono kalendorių (demonstracija)"); return; }
+    if ("childseen" in ds) { S.child.seen = true; const k = S.assess.find((x) => x.name === S.child.name); if (k) k.seen = true; save(); render(); toast("Ačiū! Pedagogė mato, kad susipažinote."); return; }
+    if ("assess" in ds) { const lv = document.querySelector("input[name=vl]:checked"), note = $("#v-note").value.trim();
+      if (!lv || !note) { toast("Pažymėkite žingsnį ir įrašykite pastebėjimą"); return; }
+      const name = $("#v-child").value, area = $("#v-area").value, home = $("#v-home").value.trim();
+      const k = S.assess.find((x) => x.name === name); k.done = true; k.seen = false;
+      if (name === S.child.name) { let a = S.child.areas.find((x) => x.area === area);
+        if (!a) { a = { area, icon: "star", col: "t", level: 4, note: "", home: "" }; S.child.areas.push(a); }
+        a.level = +lv.value; a.note = note; a.home = home || a.home || "Paklauskite vaiko, ką šiandien veikė, ir pasidžiaukite jo pastangomis."; S.child.seen = false; }
+      save(); render(); toast(`Paskelbta – ${name} tėvai gaus pranešimą`); return; }
+    if (ds.actf) { S.actFilter = ds.actf; S.actOpen = null; save(); render(); return; }
+    if (ds.actopen) { S.actOpen = S.actOpen === +ds.actopen ? null : +ds.actopen; save(); render(); return; }
+    if (ds.tried) { const a = S.activities.find((x) => x.id === +ds.tried); a.triedMe = !a.triedMe; a.tried += a.triedMe ? 1 : -1; save(); render(); if (a.triedMe) toast("Pažymėta: veikla pasiteisino"); return; }
+    if (ds.share) { const a = S.activities.find((x) => x.id === +ds.share);
+      S.posts.unshift({ title: a.title, text: `Šiandien grupėje: ${a.title.toLowerCase()}. ${a.steps[a.steps.length - 1]}`, photos: [a.photo], date: "Ką tik" }); save(); render(); toast("Veikla parodyta tėvams skiltyje „Mūsų diena“"); return; }
+    if ("addact" in ds) { const title = $("#a-title").value.trim(), steps = $("#a-steps").value.split("\n").map((x) => x.trim()).filter(Boolean);
+      if (!title || !steps.length) { toast("Įrašykite pavadinimą ir eigą"); return; }
+      S.activities.push({ id: S.nextId++, title, theme: $("#a-theme").value.trim() || "Kita", age: "3–6 m.", area: "Nenurodyta", time: "20 min.", materials: $("#a-mat").value.split(",").map((x) => x.trim()).filter(Boolean), steps, author: "Rasa · Ežiukai", tried: 0, triedMe: false, photo: "paint" });
+      S.actFilter = "Visos"; save(); render(); toast("Veikla įkelta – ją mato visi pedagogai"); return; }
+    if ("addev" in ds) { const title = $("#e-title").value.trim(), date = $("#e-date").value, type = $("#e-type").value;
+      if (!title || !date) { toast("Įrašykite pavadinimą ir datą"); return; }
+      S.events.push({ id: S.nextId++, date, title, type, time: $("#e-time").value.trim(), staff: type === "staff" });
+      S.calYear = +date.slice(0, 4); S.calMonth = +date.slice(5, 7) - 1; S.calDay = date; save(); render();
+      toast(type === "staff" ? "Įvykis pridėtas – matys tik darbuotojai" : "Įvykis pridėtas – tėvai gaus priminimą dieną prieš"); return; }
     if (ds.remind) { toast(`Priminimas išsiųstas ${ds.remind} šeimoms`); return; }
     if (ds.answer) { const id = +ds.answer, v = $("#ans-" + id).value.trim(); if (!v) { toast("Įrašykite atsakymą"); return; }
       const f = S.forum.find((x) => x.id === id); f.a = v; f.aBy = "Grupės mokytoja"; f.faq = $("#faq-" + id).checked; save(); render(); toast("Atsakymas matomas visiems grupės tėvams"); return; }
