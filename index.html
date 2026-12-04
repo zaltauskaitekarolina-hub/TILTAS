@@ -627,7 +627,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <button class="tile" data-go="sablonai"><span class="ico a">${ic("doc")}</span>Žinučių pavyzdžiai<small>Paruošti tekstai</small></button>
         <button class="tile" data-go="korteles"><span class="ico p">${ic("cards")}</span>Pokalbių kortelės<small>Jautrūs pokalbiai</small></button>
         <button class="tile" data-go="vertinimas"><span class="ico g">${ic("child")}</span>Pasiekimai<small>Vaikų stebėjimai tėvams</small>${S.assess.filter((k) => !k.done).length ? `<span class="badge">${S.assess.filter((k) => !k.done).length}</span>` : ""}</button>
-        <button class="tile" data-go="veiklos"><span class="ico a">${ic("bulb")}</span>Veiklų bankas<small>Kolegių pasiteisinusios idėjos</small></button>
+        <button class="tile" data-go="veiklos"><span class="ico a">${ic("bulb")}</span>Veiklinė<small>Kolegių pasiteisinusios idėjos</small></button>
         <button class="tile wide" data-go="kalendorius"><span class="ico t">${ic("calendar")}</span><div>Kalendorius<br><small>Svarbios datos tėvams ir kolegoms</small></div></button>
         <button class="tile wide" data-go="instrukcija"><span class="ico t">${ic("help")}</span><div>Instrukcija<br><small>Kaip naudotis TILTU – 5 taisyklės</small></div></button>
       </div>`],
@@ -715,7 +715,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
     veiklos: () => { const themes = ["Visos", ...new Set(S.activities.map((a) => a.theme))];
       const list = S.activities.filter((a) => S.actFilter === "Visos" || a.theme === S.actFilter).slice().sort((a, b) => b.tried - a.tried);
-      return [bar("Veiklų bankas", "Pasiteisinusios kolegių veiklos"), `
+      return [bar("Veiklinė", "Pasiteisinusios kolegių veiklos"), `
       <div class="chips">${themes.map((t) => `<button class="chip ${S.actFilter === t ? "on" : ""}" data-actf="${esc(t)}">${esc(t)}</button>`).join("")}</div>
       ${list.map((a) => `<div class="card">
         <div class="actimg">${art(a.photo)}</div>
@@ -734,7 +734,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         <label class="f" for="a-mat">Priemonės (per kablelį)</label><input class="in" id="a-mat" placeholder="Pvz.: Balti dažai, kempinės, tamsus popierius">
         <label class="f" for="a-steps">Eiga (kiekvienas žingsnis – naujoje eilutėje)</label><textarea class="in" id="a-steps"></textarea>
         <div class="warn">${ic("lock")}<span>Nuotraukoje rodykite priemones ar darbelius, ne vaikų veidus.</span></div>
-        <button class="btn" data-addact>${ic("send")}Įkelti į banką</button>
+        <button class="btn" data-addact>${ic("send")}Įkelti į veiklinę</button>
       </div>`]; },
 
     kalendorius: () => [bar("Kalendorius", "Ežiukų grupė ir darželis"), `
@@ -756,7 +756,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       ["doc", "a", "Žinučių pavyzdžiai", "Paruošti tekstai dažnoms situacijoms. „Naudoti“ įkelia pavyzdį į naują pranešimą."],
       ["cards", "p", "Pokalbių kortelės", "Keturi žingsniai jautriam pokalbiui su tėvais ir ko vengti."],
       ["child", "g", "Pasiekimai", "Pasirinkite vaiką ir pasiekimų sritį (18 sričių pagal pasiekimų aprašą), pažymėkite žingsnį (1–6), įrašykite pastebėjimą (tik faktus) ir idėją namams, spauskite „Paskelbti tėvams“. Suvestinėje matysite, kurie tėvai susipažino."],
-      ["bulb", "a", "Veiklų bankas", "Kolegių pasiteisinusios veiklos su priemonėmis ir eiga. „Išbandžiau“ – pažymėkite, kad veikla pasiteisino, „Parodyti tėvams“ – veikla atsiras tėvų skiltyje „Mūsų diena“. Savo veiklą įkelkite formoje apačioje."],
+      ["bulb", "a", "Veiklinė", "Kolegių pasiteisinusios veiklos su priemonėmis ir eiga. „Išbandžiau“ – pažymėkite, kad veikla pasiteisino, „Parodyti tėvams“ – veikla atsiras tėvų skiltyje „Mūsų diena“. Savo veiklą įkelkite formoje apačioje."],
       ["calendar", "t", "Kalendorius", "Įveskite datą vieną kartą – ją matys tėvai ir kolegos, tėvai gaus priminimą dieną prieš. „Tik darbuotojams“ įvykių tėvai nemato."],
       ["help", "t", "Instrukcija", "Penkios pagrindinės TILTO naudojimo taisyklės."]
     ], "Skaičius ant mygtuko rodo, kiek laukia neatliktų veiksmų. Skubiais atvejais skambinkite.")],
